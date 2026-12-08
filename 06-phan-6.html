@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phần 6. An toàn, nhận diện lừa đảo và bắt lỗi AI – Tập huấn Ứng dụng AI cơ bản</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+.br{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
+.br .flip{height:330px}
+.br .fc{background:#fff;box-shadow:0 10px 26px rgba(11,77,162,.12);font-size:27px;line-height:1.35}
+.br .fc .k{width:60px;height:60px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;font-size:30px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.br .bc{font-size:25px;line-height:1.4;color:#fff}
+.br .bc.bad{background:var(--red)}.br .bc.good{background:var(--green)}
+.br .bc b{font-size:30px;display:block;margin-bottom:8px}
+.case{background:#fff;border-radius:18px;padding:14px 20px;box-shadow:0 8px 22px rgba(11,77,162,.1);font-size:25px;line-height:1.4}
+.case h3{font-size:24px;color:var(--maroon);margin-bottom:4px}
+.case .ans{display:block;margin-top:6px;color:var(--green);font-weight:700;font-size:22px}
+</style>
+</head>
+<body data-prev="05-phan-5.html" data-next="07-ket-thuc.html">
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide dark cover" data-title="Phần 6 – Bìa" data-stage="p6-lt">
+  <div class="blob" style="width:420px;height:420px;background:#C62828;right:-60px;top:-80px"></div>
+  <div class="kicker">Phần 6 · 15 phút · 5 trình bày + 10 thực hành</div>
+  <div class="part-no">06</div>
+  <h1>An toàn, nhận diện <em>lừa đảo</em> và bắt lỗi AI</h1>
+  <div class="sub">Giọng quen, mặt quen chưa chắc là người quen.</div>
+  <div data-char="hung" style="right:90px;bottom:60px"></div>
+  <aside class="notes">Phần ngắn nhưng quan trọng. Giữ đúng 5 phút trình bày.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Video tư liệu">
+  <h2>Video tư liệu: lừa đảo bằng giọng nói và hình ảnh giả</h2>
+  <div class="shot" style="height:470px;margin-top:14px"><span class="ph">🎬</span><b>Video tư liệu thời sự (1–2 phút)</b>Đặt tệp vào Slides/media/ và chèn tại đây.<br>Chọn bản tin của cơ quan báo chí, công an về thủ đoạn giả giọng, giả video người quen.</div>
+  <div class="crumb"><b>Phần 6</b> · Video</div>
+  <aside class="notes">Ban tổ chức chọn video từ nguồn chính thống, tải trước để chạy không cần mạng. Không có video thì bỏ qua slide này và kể ngắn một vụ việc đã được báo chí đưa tin.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Hoạt cảnh: Cuộc gọi lúc 21 giờ" style="padding:0">
+  <div class="scene bg-home night">
+    <div data-char="hung" id="hung" style="left:60px;top:250px"></div>
+    <div class="phone" style="left:330px;top:60px;transform:scale(.9);transform-origin:top left" data-f="1">
+      <div class="scr"><div class="notch"></div>
+        <div class="hd call"><span class="lg"></span>Cô Hiệu trưởng · Video</div>
+        <div class="msgs" style="background:#222;align-items:center;justify-content:center">
+          <div data-char="htgia" id="htgia" class="sm"></div>
+        </div>
+        <div class="inp" style="background:#333;border:0;color:#ccc"><i>21:04</i><i>📞</i></div>
+      </div>
+    </div>
+    <div class="bubble bad" data-f="2" data-mood="htgia:talk hung:think" style="left:640px;top:110px;max-width:420px;font-size:24px">Anh Hùng, chuyển gấp giúp trường <b>20 triệu</b> vào tài khoản này, mai cô hoàn lại.</div>
+    <div class="bubble think" data-f="3" style="left:640px;top:280px;max-width:420px;font-size:22px">Đúng mặt, đúng giọng cô… nhưng giờ này, chuyển tài khoản lạ?</div>
+    <div class="caption" data-f="4" data-mood="hung:sweat">Thầy Hùng nên làm gì? <b>Lật thẻ ở slide sau.</b></div>
+    <div class="scene-title"><small>HOẠT CẢNH PHẦN 6</small>Cuộc gọi lúc 21 giờ</div>
+  </div>
+  <aside class="notes">Video và giọng nói có thể bị làm giả bằng AI (deepfake) từ ảnh, video đăng trên mạng xã hội. Hỏi lớp chọn A, B hay C trước khi lật.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Ba lựa chọn của thầy Hùng">
+  <h2>Thầy Hùng chọn gì? <small style="font-size:22px;color:#6B7A90">(bấm vào thẻ để lật)</small></h2>
+  <div class="br">
+    <div class="flip" id="fa"><div class="in"><div class="fc"><span class="k">A</span>Chuyển tiền ngay vì đúng mặt, đúng giọng</div><div class="bc bad"><b>Mất 20 triệu</b>Tiền đã chuyển rất khó lấy lại</div></div></div>
+    <div class="flip" id="fb"><div class="in"><div class="fc"><span class="k">B</span>Gọi lại số tài khoản kẻ gian vừa gửi</div><div class="bc bad"><b>Vẫn bị lừa</b>Người nghe máy chính là kẻ gian</div></div></div>
+    <div class="flip" id="fc"><div class="in"><div class="fc"><span class="k">C</span>Gác máy, gọi <b>số quen đã lưu</b> của cô hiệu trưởng</div><div class="bc good"><b>An toàn</b>Cô hiệu trưởng thật không hề gọi</div></div></div>
+  </div>
+  <i data-f="1" data-cls="#fa:flipped" style="display:none"></i>
+  <i data-f="2" data-cls="#fa:flipped #fb:flipped" style="display:none"></i>
+  <i data-f="3" data-cls="#fa:flipped #fb:flipped #fc:flipped" data-chime style="display:none"></i>
+  <div class="crumb"><b>Phần 6</b> · Ba lựa chọn</div>
+  <aside class="notes">Lật lần lượt bằng phím → hoặc bấm chuột vào thẻ. Đáp án C.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="3 bước tự vệ">
+  <h2>3 bước tự vệ: <span class="hl">Dừng – Kiểm – Báo</span></h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card" data-f="1"><h3>✋ Dừng</h3><p>Không chuyển tiền, không đọc mã OTP khi bị hối thúc</p></div>
+    <div class="card" data-f="2"><h3>📞 Kiểm</h3><p>Gác máy, gọi lại <b>số đã lưu</b>; hỏi điều chỉ hai người biết</p></div>
+    <div class="card" data-f="3"><h3>🚨 Báo</h3><p>Báo người thân, cơ quan, <b>công an</b> nơi gần nhất</p></div>
+  </div>
+  <div class="crumb"><b>Phần 6</b> · Tự vệ</div>
+  <aside class="notes">Dấu hiệu: gấp, bí mật, chuyển tiền, tài khoản lạ, hình ảnh chập chờn, cuộc gọi ngắn.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Chốt pháp lý">
+  <h2>Pháp luật nói gì?</h2>
+  <ul class="bul" style="margin-top:14px">
+    <li data-f="1">Lợi dụng AI để <b>lừa đảo</b> là hành vi bị cấm</li>
+    <li data-f="2">Lừa đảo chiếm đoạt tài sản bị <b>xử lý hình sự</b></li>
+    <li data-f="3">Giao dịch quan trọng cần <b>xác thực</b>; cẩn trọng với deepfake</li>
+    <li data-f="4">Bị lừa: giữ bằng chứng, <b>báo công an</b> ngay</li>
+  </ul>
+  <div class="law">Luật Trí tuệ nhân tạo 134/2025/QH15 · Bộ luật Hình sự, Điều 174 · Nghị định 330/2026/NĐ-CP</div>
+  <div class="crumb"><b>Phần 6</b> · Pháp lý</div>
+  <aside class="notes">Chi tiết và đường dẫn văn bản ở chương 6 tài liệu tập huấn. Không diễn giải mức phạt cụ thể ngoài tài liệu.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Dành cho giáo viên">
+  <h2><span class="tag">GIÁO VIÊN</span>Học sinh và AI</h2>
+  <ul class="bul" style="margin-top:14px">
+    <li data-f="1">Tài khoản của trẻ: đăng ký bằng <b>thông tin cha mẹ</b>, có cha mẹ đi kèm</li>
+    <li data-f="2">Hướng dẫn học sinh: AI <b>hỗ trợ</b>, không làm thay</li>
+    <li data-f="3">Nhắc phụ huynh: <b>không đăng</b> ảnh, giọng nói của trẻ công khai</li>
+  </ul>
+  <div class="law">Luật Giáo dục 116/2025/QH15 (hiệu lực từ 01/7/2026)</div>
+  <div class="crumb"><b>Phần 6</b> · Giáo viên</div>
+  <aside class="notes">Đối chiếu nội dung với chương 6 tài liệu tập huấn trước khi trình bày; không mở rộng ngoài tài liệu.</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide task" data-title="Bài: bắt lỗi AI" data-stage="p6-th">
+  <div class="tk-head"><span class="lbl">BÀI TẬP · 10 PHÚT · NHÓM</span><h2>Bắt lỗi AI: 3 tình huống</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps" style="display:grid;gap:12px">
+      <div class="case"><h3>a. Số liệu</h3>Kỳ trước 210, kỳ này 190. AI: “giảm 10,5%”.<span class="ans" data-f="1">Đúng: 20 ÷ 210 = 9,5%</span></div>
+      <div class="case"><h3>b. Văn bản</h3>AI dẫn “Thông tư 15/2026/TT-UBND”.<span class="ans" data-f="1">Tra vbpl.vn: không có. UBND không ban hành thông tư</span></div>
+      <div class="case"><h3>c. Sản phẩm</h3>Tin nhắn 3 câu <b>cảnh báo lừa đảo</b> gửi phụ huynh hoặc người dân</div>
+    </div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Tìm ra lỗi a và b</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Thêm 1 dấu hiệu nhận biết vào tin nhắn c</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Lỗi tìm được + tin nhắn</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 6</b> · Bắt lỗi</div>
+  <aside class="notes">Bấm → để hiện đáp án sau khi hết giờ. Tình huống b: theo Luật Ban hành văn bản quy phạm pháp luật, UBND ban hành quyết định, không ban hành thông tư.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide quiz" data-title="Hỏi nhanh 11" data-q="q11" data-part="Phần 6" data-label="Câu 11" data-ans="B" data-time="45">
+  <div class="q-text">Cuộc gọi video giống hệt hiệu trưởng nhờ chuyển gấp 20 triệu đồng. Làm gì?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>Chuyển vì đã thấy mặt</span></div>
+    <div class="q-opt" data-k="B"><span>Gác máy, gọi lại số quen, hỏi câu chỉ người thật biết</span></div>
+    <div class="q-opt" data-k="C"><span>Chuyển trước một nửa</span></div>
+  </div></div>
+  <div class="q-why">Mặt và giọng có thể <b>giả bằng AI</b>. Kiểm qua <b>kênh khác</b>.</div>
+  <aside class="notes">Đáp án B.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide quiz" data-title="Hỏi nhanh 12" data-q="q12" data-part="Phần 6" data-label="Câu 12" data-ans="A" data-time="45">
+  <div class="q-text">AI đưa ra một “quy định” có số hiệu nghe rất thật. Làm gì?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>Tra trên cổng thông tin chính thống</span></div>
+    <div class="q-opt" data-k="B"><span>Tin, vì có số hiệu</span></div>
+    <div class="q-opt" data-k="C"><span>Hỏi lại AI “có chắc không”</span></div>
+  </div></div>
+  <div class="q-why">AI có thể <b>bịa số hiệu văn bản</b>. Hỏi lại AI không phải kiểm chứng.</div>
+  <aside class="notes">Đáp án A.</aside>
+</section>
+
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>

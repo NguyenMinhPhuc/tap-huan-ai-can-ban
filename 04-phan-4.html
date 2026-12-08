@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phần 4. Số liệu và báo cáo nhanh trên điện thoại – Tập huấn Ứng dụng AI cơ bản</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+.paper{position:absolute;left:300px;top:110px;width:300px;background:#FFFDF5;border-radius:6px;box-shadow:0 14px 30px rgba(0,0,0,.2);padding:16px 18px;z-index:4;transform:rotate(-2deg);font-family:"Segoe Print","Comic Sans MS",cursive;font-size:22px;line-height:1.6;background-image:repeating-linear-gradient(180deg,transparent 0 34px,#D8E4F2 34px 35px)}
+.paper b{font-family:"Segoe UI",sans-serif;font-size:18px;display:block;color:#8C1D40}
+.paper .w3{display:inline-block;padding:0 6px;border-radius:6px;transition:.4s}
+.paper .w3.hit{background:#FFE38A;box-shadow:0 0 0 3px var(--gold)}
+.aitab{position:absolute;left:640px;top:110px;width:300px;z-index:4}
+.aitab table.t{font-size:22px}
+.aitab td.w3.hit{background:#FFE5E2;box-shadow:inset 0 0 0 3px var(--red)}
+.calc{position:absolute;right:30px;top:110px;width:290px;z-index:5;background:#20242B;border-radius:22px;padding:16px;color:#fff;box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.calc .scr{background:#11151A;border-radius:12px;padding:10px 14px;text-align:right;font-size:20px;color:#9FB2CF;font-family:"Cascadia Mono",Consolas,monospace}
+.calc .scr b{display:block;font-size:40px;color:#fff}
+.digits{display:flex;gap:16px;margin-top:16px}
+.digits div{flex:1;background:#fff;border-radius:16px;padding:12px;text-align:center;font-size:52px;font-weight:900;box-shadow:0 8px 20px rgba(11,77,162,.1);font-family:"Segoe Print","Comic Sans MS",cursive}
+.digits small{display:block;font-family:"Segoe UI",sans-serif;font-size:18px;color:#6B7A90;font-weight:600}
+.msg3 .card{padding:14px 18px}.msg3 .card p{font-size:26px}
+</style>
+</head>
+<body data-prev="03-phan-3.html" data-next="05-phan-5.html">
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide dark cover" data-title="Phần 4 – Bìa" data-stage="p4-lt">
+  <div class="blob" style="width:420px;height:420px;background:#E37400;right:-60px;top:-80px"></div>
+  <div class="kicker">Phần 4 · 45 phút · 10 làm mẫu + 35 thực hành</div>
+  <div class="part-no">04</div>
+  <h1>Số liệu và <em>báo cáo nhanh</em> trên điện thoại</h1>
+  <div class="sub">AI tính nhanh. Mình kiểm số.</div>
+  <div data-char="lan" style="right:90px;bottom:60px"></div>
+  <aside class="notes">10 phút làm mẫu liền mạch, sau đó 5 bài thực hành theo nhóm 2–3 người với bảng giấy của nhóm.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Hoạt cảnh: Số 8 hay số 3?" style="padding:0">
+  <div class="scene bg-school">
+    <div data-char="lan" id="lan" style="left:50px;top:250px"></div>
+    <div class="paper" data-f="1"><b>Sổ theo dõi trẻ nghỉ – Chồi 2 – Tháng 10</b>Tuần 1: 14<br>Tuần 2: 12<br>Tuần 3: <span class="w3">8</span><br>Tuần 4: 14</div>
+    <div class="aitab" data-f="2">
+      <table class="t"><tr><th>AI chép lại</th><th style="text-align:right">Lượt nghỉ</th></tr>
+        <tr><td>Tuần 1</td><td class="n">14</td></tr><tr><td>Tuần 2</td><td class="n">12</td></tr>
+        <tr><td>Tuần 3</td><td class="n w3">3</td></tr><tr><td>Tuần 4</td><td class="n">14</td></tr></table>
+      <div class="msg ai" data-f="3" style="margin-top:12px;font-size:20px;max-width:100%">Tổng 43 lượt nghỉ. Tỷ lệ chuyên cần 91,4%.</div>
+    </div>
+    <div class="calc" data-f="5">
+      <div class="scr" style="font-size:17px">(500 − 48) ÷ 500 × 100 =<b>90,4%</b></div>
+      <p style="font-size:18px;margin-top:10px;color:#C4D2E8">25 trẻ × 20 ngày = 500 lượt</p>
+    </div>
+    <div class="card" data-f="4" data-mood="lan:talk" style="position:absolute;left:300px;top:470px;width:640px;z-index:6;padding:14px 20px"><p style="font-size:26px"><b>Lớp tìm chỗ sai</b> bằng máy tính điện thoại.</p></div>
+    <i data-f="5" data-cls=".w3:hit" data-mood="lan:shock" style="display:none"></i>
+    <div class="caption" data-f="6" data-mood="lan:smile">Nét <b>8</b> viết tay hơi hở, AI đọc thành <b>3</b>. Đúng: <b>48</b> lượt nghỉ, chuyên cần <b>90,4%</b>.</div>
+    <div class="scene-title"><small>HOẠT CẢNH PHẦN 4</small>Số 8 hay số 3?</div>
+  </div>
+  <aside class="notes">Lớp có 25 trẻ, tháng 10 có 20 ngày học → 500 lượt. AI: (500 − 43) ÷ 500 = 91,4%. Đúng: (500 − 48) ÷ 500 = 90,4%. Chỉ một chữ số đọc sai làm cả báo cáo sai. Số liệu giả lập.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Chép bảng trước, chưa tính">
+  <h2>Bước quan trọng nhất: <span class="hl">chép bảng trước</span></h2>
+  <div class="prompt" data-f="1" style="margin-top:14px">Chép lại bảng số trong ảnh thành bảng, giữ đúng tên cột, tên dòng và từng con số. <b>Chưa tính toán gì.</b> Số nào không đọc rõ thì đánh dấu (?).</div>
+  <p class="lead" data-f="2" style="margin-top:20px">Dò theo cặp: một người đọc giấy, một người nhìn điện thoại. Chữ số dễ nhầm:</p>
+  <div class="digits" data-f="3"><div>1 – 7</div><div>3 – 8</div><div>4 – 9</div><div>0 – 6</div></div>
+  <div class="crumb"><b>Phần 4</b> · Chép bảng</div>
+  <aside class="notes">Có tệp Excel nhận qua Zalo thì dùng tệp (chính xác hơn ảnh). Bảng có họ tên kèm số liệu cá nhân: che cột họ tên hoặc thay bằng mã HS1, Hộ 1…; tốt nhất chỉ đưa số đã cộng theo nhóm.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Câu lệnh mẫu khi bảng đã đúng">
+  <h2>Bảng đã đúng: bốn câu lệnh nối tiếp</h2>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card" data-f="1"><h3>➕ Tổng</h3><p>“Tính tổng từng cột và tổng chung.”</p></div>
+    <div class="card" data-f="2"><h3>🏆 Xếp hạng</h3><p>“Xếp các tổ từ cao đến thấp.”</p></div>
+    <div class="card" data-f="3"><h3>↕ So sánh 2 kỳ</h3><p>“Thêm cột tăng/giảm và %, làm tròn 1 chữ số.”</p></div>
+    <div class="card" data-f="4"><h3>💡 Nhận định</h3><p>“Viết 3 nhận định, mỗi câu có số.”</p></div>
+  </div>
+  <div class="crumb"><b>Phần 4</b> · Câu lệnh mẫu</div>
+  <aside class="notes">Làm mẫu liền trong một cuộc trò chuyện. Thử thách: “Vẽ biểu đồ cột so sánh hai kỳ.” Không vẽ được thì nhờ AI trình bày bảng gọn để dán vào Google Trang tính.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Phần trăm tăng giảm">
+  <h2>Phần trăm: <span class="no">chia cho số kỳ trước</span></h2>
+  <div class="prompt" style="margin-top:16px;font-size:30px" data-f="1">% tăng = (kỳ này − kỳ trước) ÷ <span class="v">kỳ trước</span> × 100</div>
+  <div class="grid g2" style="margin-top:24px">
+    <div class="card good" data-f="2"><p style="font-size:32px">40 → 50: (50 − 40) ÷ <b>40</b> = <b class="ok">25%</b></p></div>
+    <div class="card bad" data-f="3"><p style="font-size:32px">Chia nhầm cho 50 → <b class="no">20%</b> ✘</p></div>
+  </div>
+  <p class="lead" data-f="4" style="margin-top:22px">So sánh hai tỷ lệ: 88,0% → 91,2% là <b>tăng 3,2 điểm phần trăm</b>.</p>
+  <div class="crumb"><b>Phần 4</b> · Cách tính</div>
+  <aside class="notes">Người dùng phải tự hiểu cách tính vì mình chịu trách nhiệm về con số. Đọc kỹ đơn vị: AI đôi khi viết “tăng 8,4 triệu” thay vì “tăng 8,4%”.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide msg3" data-title="Tin nhắn báo cáo 3 phần">
+  <h2>Tin nhắn báo cáo gửi lãnh đạo: 3 phần</h2>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="card" data-f="1"><h3>① Kết quả chính</h3><p>1 câu, có số</p></div>
+    <div class="card" data-f="2"><h3>② 2–3 điểm chú ý</h3><p>Mỗi điểm có số</p></div>
+    <div class="card" data-f="3"><h3>③ Đề xuất</h3><p>Việc tiếp theo</p></div>
+  </div>
+  <div class="card gold" data-f="4" style="margin-top:22px"><p>Luôn thêm: <b>“Giữ đúng các con số trong bảng, không thêm số mới.”</b></p></div>
+  <div class="crumb"><b>Phần 4</b> · Tin nhắn báo cáo</div>
+  <aside class="notes">Không có câu “không thêm số mới”, AI có thể tự thêm số không có trong bảng để tin nhắn nghe đầy đủ hơn.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Kiểm số bằng máy tính điện thoại">
+  <h2>Kiểm 2–3 số quan trọng bằng <span class="hl">máy tính điện thoại</span></h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr;gap:30px;margin-top:16px">
+    <div class="calc" style="position:relative;right:auto;top:auto;width:auto" data-f="1">
+      <div class="scr">59,6 − 55 =<b>4,6</b></div>
+      <div class="scr" style="margin-top:10px">4,6 ÷ 55 × 100 =<b>8,36… ≈ 8,4%</b></div>
+    </div>
+    <div><p class="lead" data-f="2">Không khớp?</p><ol class="num">
+      <li data-f="2">Hỏi AI: “Tính thế nào? Viết từng bước.”</li>
+      <li data-f="3">Tìm chỗ sai</li>
+      <li data-f="4">Sửa, <b>kiểm lại</b> mới dùng</li></ol></div>
+  </div>
+  <div class="law">“AI tính sai” không phải lý do báo cáo sai – Luật Trí tuệ nhân tạo 134/2025/QH15</div>
+  <div class="crumb"><b>Phần 4</b> · Kiểm số</div>
+  <aside class="notes">Ví dụ quỹ phúc lợi ấp 3: năm trước 55,0 triệu, năm nay 59,6 triệu. Chỗ sai thường gặp: chia nhầm mẫu số, cộng sót một dòng, đọc sai số. Hết phần làm mẫu.</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide task" data-title="Bài 1: chụp bảng, dò số" data-stage="p4-th1">
+  <div class="tk-head"><span class="lbl">BÀI 1 · 10 PHÚT · NHÓM 2–3</span><h2>Chụp bảng, cho AI chép lại, dò số</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Gemini → dấu <b>+</b> → Máy ảnh; chụp thẳng, đủ sáng</li>
+      <li>Gõ câu lệnh <b>chép bảng</b></li>
+      <li><b>Dò theo cặp</b> từng số</li>
+      <li>Sửa chỗ sai bằng câu hỏi tiếp</li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Bảng khớp hoàn toàn với giấy</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Ghi lại AI đọc sai mấy chỗ, số nào</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Ảnh bảng đã dò</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 4</b> · Bài 1</div>
+  <aside class="notes">Bảng giấy theo nhóm (Bảng 4.2–4.5 tài liệu tập huấn): mầm non – lượt trẻ nghỉ theo tuần; tiểu học – điểm 8 học sinh (mã HS1–HS8); xã – hồ sơ theo lĩnh vực 2 quý; ấp – thu quỹ theo tổ 2 năm.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide task" data-title="Bài 2: tổng hợp, so sánh, nhận định" data-stage="p4-th2">
+  <div class="tk-head"><span class="lbl">BÀI 2 · 8 PHÚT</span><h2>Tổng hợp, xếp hạng, so sánh 2 kỳ</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Cùng cuộc trò chuyện: tổng, xếp hạng</li>
+      <li>Thêm cột <b>tăng/giảm và %</b></li>
+      <li><b>3 nhận định</b> có số</li>
+      <li>Gạch chân <b>số và đơn vị</b></li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Bảng so sánh + 3 nhận định</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Biểu đồ cột; hoặc bảng gọn dán vào Google Trang tính</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>3 nhận định</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 4</b> · Bài 2</div>
+  <aside class="notes">Nhắc: số nào quá lớn hoặc quá nhỏ bất thường thì hỏi lại AI.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide task" data-title="Bài 3: kiểm 3 con số" data-stage="p4-th3">
+  <div class="tk-head"><span class="lbl">BÀI 3 · 5 PHÚT</span><h2>Kiểm 3 con số bằng máy tính</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Chọn <b>3 số quan trọng nhất</b></li>
+      <li>Tự tính lại bằng máy tính</li>
+      <li>Ghi: “Số 1: AI …, tự tính …, khớp/không”</li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>3 số đã kiểm</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Số không khớp: hỏi AI cách tính, tìm chỗ sai</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Kết quả kiểm 3 số</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 4</b> · Bài 3</div>
+  <aside class="notes">Thường là: tổng chung, phần trăm tăng của tổng, con số sẽ nhắc trong tin nhắn.</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide task" data-title="Bài 4: tin nhắn báo cáo" data-stage="p4-th4">
+  <div class="tk-head"><span class="lbl">BÀI 4 · 7 PHÚT</span><h2>Tin nhắn báo cáo gửi “lãnh đạo”</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Câu lệnh: 80 chữ, <b>3 phần</b>, chỉ dùng số trong bảng</li>
+      <li>Đối chiếu <b>từng số</b> với bảng đã kiểm</li>
+      <li>Hỏi tiếp nếu cần: “Ngắn lại còn 60 chữ”</li>
+      <li>Gửi nhóm Zalo, gắn thẻ trợ giảng</li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Tin nhắn chỉ dùng số đã kiểm</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Dàn ý 3 ý để trình bày miệng</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Tin nhắn báo cáo</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 4</b> · Bài 4</div>
+  <aside class="notes">Trợ giảng đóng vai lãnh đạo, trả lời 1–2 tin để học viên thấy cách lãnh đạo đọc báo cáo trên Zalo.</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide task" data-title="Chia sẻ và kiểm tra nhanh" data-stage="p4-th5">
+  <div class="tk-head"><span class="lbl">CHIA SẺ · 5 PHÚT</span><h2>Hai nhóm chia sẻ</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Nhóm đọc tin nhắn báo cáo</li>
+      <li>Nói rõ <b>đã kiểm số nào</b>, AI sai chỗ nào</li>
+      <li>Lớp làm 2 câu hỏi nhanh</li>
+    </ol></div>
+    <div class="tk-side"><div class="bigtimer"></div></div>
+  </div>
+  <div class="crumb"><b>Phần 4</b> · Chia sẻ</div>
+  <aside class="notes">Nhận xét theo tiêu chí: số liệu đã kiểm (ghi rõ kiểm gì), không có dữ liệu cá nhân, dùng được ngay.</aside>
+</section>
+
+<!-- 13 -->
+<section class="slide quiz" data-title="Hỏi nhanh 7" data-q="q07" data-part="Phần 4" data-label="Câu 7" data-ans="B" data-time="45">
+  <div class="q-text">Việc đầu tiên sau khi chụp ảnh bảng số là gì?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>Yêu cầu vẽ biểu đồ ngay</span></div>
+    <div class="q-opt" data-k="B"><span>Cho AI chép lại thành bảng, dò với bản giấy</span></div>
+    <div class="q-opt" data-k="C"><span>Gửi ngay cho lãnh đạo</span></div>
+  </div></div>
+  <div class="q-why">Bảng sai thì <b>mọi phép tính đều sai</b>.</div>
+  <aside class="notes">Đáp án B.</aside>
+</section>
+
+<!-- 14 -->
+<section class="slide quiz" data-title="Hỏi nhanh 8" data-q="q08" data-part="Phần 4" data-label="Câu 8" data-ans="C" data-time="45">
+  <div class="q-text">Kỳ trước 40, kỳ này 50. Tăng bao nhiêu phần trăm?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>10%</span></div>
+    <div class="q-opt" data-k="B"><span>20%</span></div>
+    <div class="q-opt" data-k="C"><span>25%</span></div>
+  </div></div>
+  <div class="q-why">(50 − 40) ÷ <b>40</b> × 100 = <b>25%</b>.</div>
+  <aside class="notes">Đáp án C. Chọn B là chia nhầm cho 50.</aside>
+</section>
+
+<!-- 15 -->
+<section class="slide dark" data-title="Giải lao lần 2" data-stage="gl2" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+  <div style="font-size:24px;letter-spacing:3px;color:var(--gold);font-weight:800">GIẢI LAO</div>
+  <div class="bigtimer" style="background:transparent;margin:10px 0"></div>
+  <ul class="bul" style="text-align:left;margin-top:10px">
+    <li>Kiểm tra ứng dụng <b>Ghi âm</b> trên điện thoại</li>
+    <li>Chuẩn bị chỗ yên tĩnh cho bài ghi âm</li>
+  </ul>
+  <aside class="notes">Đồng hồ giải lao tự chạy 15 phút.</aside>
+</section>
+
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>

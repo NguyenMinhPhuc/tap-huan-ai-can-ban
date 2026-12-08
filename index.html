@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mục lục – Slide tập huấn Ứng dụng AI cơ bản trong công việc hằng ngày</title>
+<link rel="stylesheet" href="assets/deck.css">
+</head>
+<body class="index">
+<div class="ix" id="ix">
+  <header>
+    <h1>Ứng dụng Trí tuệ nhân tạo (AI) cơ bản<br>trong công việc hằng ngày</h1>
+    <p>Bộ slide bài giảng tập huấn 5 giờ (270 phút học: 80 phút lý thuyết, 190 phút thực hành) · Báo cáo viên: ThS. Nguyễn Minh Phúc · Khoa Công nghệ thông tin, Trường Đại học Lạc Hồng</p>
+  </header>
+
+  <h2>Các tệp bài giảng</h2>
+  <div class="files" id="files"></div>
+
+  <h2>Bảng ghi nhận cuối buổi</h2>
+  <p>Số liệu do đồng hồ chặng và slide hỏi đáp nhanh tự ghi trong trình duyệt của máy này. Cuối buổi, bấm <b>Xuất CSV</b> để đưa vào báo cáo tập huấn.</p>
+  <div class="sum" id="sumBox" style="margin-top:12px"></div>
+  <div class="btns">
+    <button type="button" id="bCsv">⬇ Xuất CSV</button>
+    <button type="button" id="bRefresh">↻ Làm mới</button>
+    <button type="button" id="bReset" class="alt">Xóa dữ liệu, chuẩn bị buổi mới</button>
+  </div>
+
+  <h2>Thời gian từng chặng: kế hoạch và thực tế</h2>
+  <table id="stTable"></table>
+
+  <h2>Tỷ lệ trả lời đúng các câu hỏi nhanh</h2>
+  <table id="qTable"></table>
+
+  <h2>Hướng dẫn nhanh cho giảng viên</h2>
+  <table class="keys">
+    <tr><th style="width:240px">Thao tác</th><th>Tác dụng</th></tr>
+    <tr><td>→, PgDn, Space (bút trình chiếu)</td><td>Hiện bước tiếp theo; hết bước thì sang slide sau; hết tệp thì mở tệp kế tiếp.</td></tr>
+    <tr><td>←, PgUp</td><td>Lùi lại một bước.</td></tr>
+    <tr><td>T</td><td>Bắt đầu tính giờ buổi học (lần đầu); sau đó là tạm dừng / chạy tiếp.</td></tr>
+    <tr><td>+ / −</td><td>Cộng hoặc trừ 1 phút cho chặng đang chạy.</td></tr>
+    <tr><td>S</td><td>Sang chặng kế tiếp trong lịch mà không đổi slide.</td></tr>
+    <tr><td>J</td><td>Đặt chặng hiện tại theo slide đang chiếu (khi đi lùi hoặc nhảy cóc).</td></tr>
+    <tr><td>B hoặc dấu chấm</td><td>Màn hình đen (khi cần lớp tập trung vào điện thoại).</td></tr>
+    <tr><td>N · M · F · ?</td><td>Ghi chú giảng viên · danh sách slide · toàn màn hình · bảng phím tắt.</td></tr>
+  </table>
+  <p style="margin-top:12px">Đồng hồ chặng tự chuyển khi chiếu tới slide thuộc chặng sau. Màu đổi từ xanh sang vàng khi còn 2 phút, sang đỏ khi còn 1 phút, kèm tiếng chuông nhẹ. Thanh dưới cùng là lịch 300 phút; kim vàng là thời gian thực tế đã dùng.</p>
+  <p style="margin-top:8px">Chạy ngoại tuyến: sao chép cả thư mục <code>Slides</code> (gồm <code>assets</code>) vào laptop hoặc USB, mở <code>index.html</code> bằng Chrome hoặc Edge. Chỉ phần làm mẫu trên ứng dụng thật mới cần mạng. Các ô có viền đứt nét là chỗ để ảnh chụp màn hình, mã QR và video sẽ bổ sung.</p>
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>

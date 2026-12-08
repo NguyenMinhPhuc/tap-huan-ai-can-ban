@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Trả lời câu hỏi – Tập huấn Ứng dụng AI cơ bản</title>
+<style>
+:root{--blue:#0B4DA2;--maroon:#8C1D40;--green:#188038;--red:#D93025;--gold:#F9A825}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;background:#FFF8E6;color:#1B2533;font-size:20px;line-height:1.4;min-height:100vh}
+header{background:var(--blue);color:#fff;padding:14px 18px}
+header small{display:block;font-size:14px;opacity:.85;letter-spacing:.5px}
+header b{font-size:20px}
+main{max-width:640px;margin:0 auto;padding:18px 16px 40px}
+.q{background:#fff;border-radius:18px;padding:16px;margin-bottom:18px;box-shadow:0 6px 18px rgba(11,77,162,.08)}
+.q .lb{font-size:14px;font-weight:800;color:var(--maroon);letter-spacing:.5px;text-transform:uppercase}
+.q h2{font-size:22px;margin:4px 0 12px;line-height:1.35}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;background:#F4F7FB;border:3px solid #DCE4F0;border-radius:14px;padding:12px 14px;margin-bottom:10px;cursor:pointer;color:inherit}
+.opt .k{flex:none;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.opt.sel{border-color:var(--blue);background:#E6EFFC}
+.opt.right{border-color:var(--green);background:#EAF7EE}.opt.right .k{background:var(--green)}
+.opt.wrong{border-color:var(--red);background:#FFF1F0}.opt.wrong .k{background:var(--red)}
+.opt:disabled{cursor:default}
+.btn{display:block;width:100%;font:inherit;font-weight:800;font-size:22px;background:var(--blue);color:#fff;border:0;border-radius:14px;padding:14px;cursor:pointer}
+.btn:disabled{background:#9AAAC0}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);margin-top:10px;font-size:18px;padding:10px}
+.msg{border-radius:14px;padding:14px 16px;margin:14px 0;font-weight:700}
+.msg.ok{background:#EAF7EE;color:var(--green)}.msg.err{background:#FFF1F0;color:var(--red)}.msg.info{background:#E6EFFC;color:var(--blue)}
+label.code{display:block;background:#fff;border-radius:18px;padding:16px;margin-bottom:18px}
+label.code input{display:block;width:100%;font:inherit;font-size:22px;margin-top:8px;padding:10px 12px;border:2px solid #C9D4E5;border-radius:10px}
+label.code small{display:block;color:#5B6B80;font-size:15px;margin-top:6px}
+.score{text-align:center;font-size:44px;font-weight:900;color:var(--blue)}
+footer{text-align:center;color:#6B7A90;font-size:14px;padding:10px}
+</style>
+</head>
+<body>
+<header><small>TẬP HUẤN ỨNG DỤNG AI CƠ BẢN</small><b id="hd">Trả lời câu hỏi</b></header>
+<main id="app"></main>
+<footer>Câu trả lời không kèm họ tên. Không nhập số điện thoại, số CCCD.</footer>
+<script src="assets/config.js"></script>
+<script src="assets/questions.js"></script>
+<script>
+(function () {
+  const C = window.AICB_CONFIG || {}, Q = window.AICB_QUESTIONS || {}, SETS = window.AICB_SETS || {};
+  const app = document.getElementById('app'), P = new URLSearchParams(location.search);
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const d = new Date(), pad = n => String(n).padStart(2, '0');
+  const SESSION = (C.session || '').trim() || `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const LS = k => 'aicb.tl.' + k;
+  let dev = localStorage.getItem(LS('dev'));
+  if (!dev) { dev = (crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2)).slice(0, 36); localStorage.setItem(LS('dev'), dev); }
+
+  if (!C.endpoint) { app.innerHTML = '<div class="msg err">Chưa cấu hình máy chủ nhận câu trả lời. Vui lòng báo trợ giảng.</div>'; return; }
+
+  async function send(payload) {
+    const body = JSON.stringify(Object.assign({ s: SESSION, dev }, payload));
+    try {
+      const r = await fetch(C.endpoint, { method: 'POST', body });
+      return await r.json();
+    } catch (e) {
+      // Một số trình duyệt chặn đọc phản hồi: gửi lại kiểu không đọc phản hồi
+      try { await fetch(C.endpoint, { method: 'POST', body, mode: 'no-cors' }); return { ok: true, blind: true }; }
+      catch (e2) { return { ok: false, offline: true }; }
+    }
+  }
+
+  function qBlock(id, q, sel) {
+    return `<div class="q" data-q="${id}"><div class="lb">${esc(q.label || '')}</div><h2>${esc(q.text)}</h2>` +
+      q.opts.map(([k, t]) => `<button type="button" class="opt${sel === k ? ' sel' : ''}" data-k="${k}"><span class="k">${k}</span><span>${esc(t)}</span></button>`).join('') + '</div>';
+  }
+  function bindOpts(root) {
+    root.querySelectorAll('.q').forEach(b => b.querySelectorAll('.opt').forEach(o => o.onclick = () => {
+      b.querySelectorAll('.opt').forEach(x => x.classList.remove('sel')); o.classList.add('sel'); root.dispatchEvent(new Event('change'));
+    }));
+  }
+  const picked = root => [...root.querySelectorAll('.q')].map(b => { const s = b.querySelector('.opt.sel'); return s ? { q: b.dataset.q, k: s.dataset.k } : null; });
+
+  /* ---------- Một câu hỏi nhanh ---------- */
+  function single(id) {
+    const q = Q[id];
+    if (!q) { app.innerHTML = '<div class="msg err">Không tìm thấy câu hỏi. Vui lòng quét lại mã QR.</div>'; return; }
+    document.getElementById('hd').textContent = 'Hỏi nhanh · ' + (q.label || id);
+    const done = localStorage.getItem(LS(SESSION + '.' + id));
+    app.innerHTML = qBlock(id, q, done) + '<button class="btn" id="go" disabled>Gửi câu trả lời</button><div id="st"></div>';
+    const go = document.getElementById('go'), st = document.getElementById('st');
+    if (done) st.innerHTML = `<div class="msg ok">Bạn đã gửi: ${esc(done)}. Chọn lại và bấm Gửi nếu muốn đổi.</div>`;
+    bindOpts(app);
+    app.addEventListener('change', () => { go.disabled = false; });
+    go.onclick = async () => {
+      const it = picked(app)[0]; if (!it) return;
+      go.disabled = true; go.textContent = 'Đang gửi…';
+      const r = await send({ items: [it] });
+      go.textContent = 'Gửi câu trả lời';
+      if (r.ok) { localStorage.setItem(LS(SESSION + '.' + id), it.k); st.innerHTML = '<div class="msg ok">✓ Đã gửi. Xem kết quả cả lớp trên màn hình.</div>'; }
+      else { go.disabled = false; st.innerHTML = `<div class="msg err">${r.offline ? 'Mất kết nối mạng.' : 'Chưa gửi được.'} Bấm Gửi lại.</div>`; }
+    };
+  }
+
+  /* ---------- Bộ tổng kết ---------- */
+  function set(name) {
+    const ids = (SETS[name] || []).filter(id => Q[id]);
+    if (!ids.length) { app.innerHTML = '<div class="msg err">Không tìm thấy bộ câu hỏi.</div>'; return; }
+    document.getElementById('hd').textContent = `Câu hỏi tổng kết · ${ids.length} câu`;
+    const askCode = C.studentCode === 'optional' || C.studentCode === 'required', must = C.studentCode === 'required';
+    const prev = JSON.parse(localStorage.getItem(LS(SESSION + '.' + name)) || 'null');
+    app.innerHTML = (askCode ? `<label class="code">Mã học viên${must ? '' : ' (không bắt buộc)'}<input id="ma" maxlength="30" autocomplete="off" value="${esc(localStorage.getItem(LS('ma')) || '')}"><small>Mã do ban tổ chức phát. Không nhập họ tên, số điện thoại.</small></label>` : '') +
+      ids.map(id => qBlock(id, Q[id], prev && prev.k[id])).join('') +
+      '<button class="btn" id="go" disabled>Nộp bài</button><div id="st"></div>';
+    const go = document.getElementById('go'), st = document.getElementById('st'), ma = document.getElementById('ma');
+    const check = () => { const p = picked(app); go.disabled = p.some(x => !x) || (must && ma && !ma.value.trim()); };
+    bindOpts(app); app.addEventListener('change', check); if (ma) ma.oninput = check; check();
+    if (prev) st.innerHTML = '<div class="msg info">Bạn đã nộp bài này. Nộp lại sẽ thay bài cũ.</div>';
+    go.onclick = async () => {
+      const items = picked(app); if (items.some(x => !x)) return;
+      go.disabled = true; go.textContent = 'Đang nộp…';
+      const code = ma ? ma.value.trim() : '';
+      if (ma) localStorage.setItem(LS('ma'), code);
+      const r = await send({ bo: name, ma: code, items });
+      go.textContent = 'Nộp bài';
+      if (!r.ok) { go.disabled = false; st.innerHTML = `<div class="msg err">${r.offline ? 'Mất kết nối mạng.' : 'Chưa nộp được.'} Bấm Nộp bài lại.</div>`; return; }
+      localStorage.setItem(LS(SESSION + '.' + name), JSON.stringify({ k: Object.fromEntries(items.map(x => [x.q, x.k])) }));
+      app.querySelectorAll('.opt').forEach(o => o.disabled = true);
+      if (r.blind || !r.res) { st.innerHTML = '<div class="msg ok">✓ Đã nộp bài. Cảm ơn bạn!</div>'; return; }
+      let ok = 0;
+      app.querySelectorAll('.q').forEach(b => {
+        const x = r.res[b.dataset.q]; if (!x) return; if (x.ok) ok++;
+        b.querySelectorAll('.opt').forEach(o => { if (o.dataset.k === x.ans) o.classList.add('right'); else if (o.classList.contains('sel')) o.classList.add('wrong'); });
+      });
+      st.innerHTML = `<div class="msg ok">✓ Đã nộp bài.<div class="score">${ok}/${items.length} câu đúng</div></div>`;
+      window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+    };
+  }
+
+  if (P.get('bo')) set(P.get('bo')); else if (P.get('q')) single(P.get('q'));
+  else app.innerHTML = '<div class="msg info">Quét mã QR trên màn hình để trả lời câu hỏi.</div>';
+})();
+</script>
+</body>
+</html>

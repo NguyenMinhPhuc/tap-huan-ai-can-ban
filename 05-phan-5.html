@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phần 5. Giọng nói, ghi âm và hình ảnh – Tập huấn Ứng dụng AI cơ bản</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+.rec{position:absolute;display:flex;align-items:center;gap:10px;background:#fff;border-radius:30px;padding:8px 18px;font-weight:800;font-size:22px;box-shadow:0 8px 20px rgba(0,0,0,.15);z-index:5}
+.rec i{width:18px;height:18px;border-radius:50%;background:var(--red);animation:pulse 1.2s infinite}
+.minutes{position:absolute;right:40px;top:100px;width:430px;background:#fff;border-radius:14px;padding:16px 20px;box-shadow:0 14px 30px rgba(0,0,0,.18);z-index:5;font-size:21px;line-height:1.45}
+.minutes b.h{display:block;text-align:center;font-size:20px;color:var(--maroon);margin-bottom:6px}
+.minutes .gap{display:block;border:3px dashed transparent;border-radius:8px;padding:2px 6px;transition:.4s}
+.minutes .gap.miss{border-color:var(--red);background:#FFF0EE}
+.minutes .gap.done2{border-color:var(--green);background:#EAF7EE}
+.art{position:absolute;width:330px;height:240px;border-radius:14px;z-index:5;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.2);background:linear-gradient(180deg,#BDE3FF 0 55%,#9CCC65 55%)}
+.art .sun{position:absolute;right:30px;top:24px;width:56px;height:56px;border-radius:50%;background:#FFD54F}
+.art .tree{position:absolute;bottom:40px;width:70px;height:90px;border-radius:50% 50% 40% 40%;background:#43A047}
+.art .tree::after{content:"";position:absolute;left:30px;bottom:-34px;width:12px;height:36px;background:#795548}
+.art .lbl{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.7);color:#fff;font-size:16px;font-weight:700;padding:3px 10px;border-radius:8px;opacity:0;transition:.4s}
+.art.labeled .lbl{opacity:1}
+.art .junk{position:absolute;left:40px;top:30px;font-family:serif;font-size:22px;color:#5D4037;transform:rotate(-4deg);opacity:.9}
+</style>
+</head>
+<body data-prev="04-phan-4.html" data-next="06-phan-6.html">
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide dark cover" data-title="Phần 5 – Bìa" data-stage="p5-lt">
+  <div class="blob" style="width:420px;height:420px;background:#7B1FA2;right:-60px;top:-80px"></div>
+  <div class="kicker">Phần 5 · 45 phút · 10 làm mẫu + 35 thực hành</div>
+  <div class="part-no">05</div>
+  <h1>Giọng nói, ghi âm và <em>hình ảnh</em></h1>
+  <div class="sub">Nói thay gõ. Ghi âm thành biên bản. Vẽ hình minh họa.</div>
+  <div data-char="sau" style="right:90px;bottom:60px"></div>
+  <aside class="notes">Ba nhóm việc: trò chuyện bằng giọng nói (Gemini Live), ghi âm cuộc họp thành biên bản, tạo hình minh họa.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Gemini Live: nói thay gõ">
+  <h2><span class="tag">GEMINI LIVE</span>Nói chuyện với AI như gọi điện</h2>
+  <div class="grid" style="grid-template-columns:1fr 340px;gap:30px;margin-top:10px">
+    <div>
+      <ol class="num">
+        <li data-f="1">Mở Gemini, chạm biểu tượng <b>Live</b></li>
+        <li data-f="2">Nói tự nhiên, có thể <b>ngắt lời</b></li>
+        <li data-f="3"><b>Đóng vai</b> để luyện: “Anh đóng vai phụ huynh phàn nàn…”</li>
+      </ol>
+      <div class="card gold" data-f="4" style="margin-top:18px"><p>Dành cho người dùng <b>từ 18 tuổi</b>. Nói ở chỗ yên tĩnh.</p></div>
+    </div>
+    <div class="shot" style="height:460px" data-f="1"><span class="ph">🎙️</span><b>Ảnh chụp màn hình Gemini Live</b>Biểu tượng Live ở góc phải ô nhập</div>
+  </div>
+  <div class="crumb"><b>Phần 5</b> · Gemini Live</div>
+  <aside class="notes">Làm mẫu: đóng vai phụ huynh phàn nàn con bị bạn đánh; giáo viên luyện cách trả lời. Vị trí biểu tượng có thể khác giữa các phiên bản ứng dụng: hướng dẫn học viên tìm biểu tượng sóng âm.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Ghi âm thành biên bản: 4 bước">
+  <h2>Ghi âm cuộc họp → biên bản: <span class="hl">4 bước</span></h2>
+  <div class="grid g4" style="margin-top:20px">
+    <div class="card" data-f="1"><h3>① Xin phép</h3><p>Thông báo trước khi ghi</p></div>
+    <div class="card" data-f="2"><h3>② Ghi âm</h3><p>Ứng dụng Ghi âm, đặt gần người nói</p></div>
+    <div class="card" data-f="3"><h3>③ Chép lời</h3><p>Nạp tệp vào Gemini, chép lời nói</p></div>
+    <div class="card" data-f="4"><h3>④ Biên bản</h3><p>Theo mẫu; đối chiếu bản ghi</p></div>
+  </div>
+  <div class="prompt" data-f="5" style="margin-top:22px">Từ bản chép lời, viết biên bản họp gồm: thời gian, thành phần, <b>ý kiến từng người</b>, kết luận, phân công. <b>Không thêm nội dung không có trong bản ghi.</b></div>
+  <div class="crumb"><b>Phần 5</b> · Ghi âm → biên bản</div>
+  <aside class="notes">Dùng tệp ghi âm mẫu do ban tổ chức chuẩn bị (họp phụ huynh, họp dân giả lập). Nhấn mạnh: AI có thể bỏ sót ý kiến của người nói nhỏ hoặc nói chen.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Hoạt cảnh: Biên bản họp dân của bác Sáu" style="padding:0">
+  <div class="scene bg-hall">
+    <div data-char="sau" id="sau" style="left:60px;top:240px"></div>
+    <div data-char="bay" id="bay" class="sm" style="left:300px;top:300px"></div>
+    <div class="bubble" data-f="1" data-mood="sau:talk" style="left:60px;top:110px;max-width:320px;font-size:22px">Bắt đầu họp nhé bà con.</div>
+    <div class="rec" style="left:60px;top:200px" data-f="2"><i></i>Đang ghi âm</div>
+    <div class="bubble" data-f="3" data-mood="bay:talk" style="left:330px;top:150px;max-width:330px;font-size:22px">Rãnh thoát nước đầu ấp bị nghẹt, mưa là ngập.</div>
+    <div class="minutes" data-f="4">
+      <b class="h">BIÊN BẢN HỌP DÂN ẤP (AI soạn)</b>
+      1. Bác Sáu: thông báo kế hoạch…<br>
+      2. Chị Hai: đề nghị…<br>
+      <span class="gap">3. <i style="color:#9AA7B8">… (thiếu)</i></span>
+      Kết luận: …
+    </div>
+    <i data-f="5" data-cls=".minutes .gap:miss" data-mood="sau:shock" style="display:none"></i>
+    <div class="choices" style="position:absolute;left:40px;top:470px;width:580px;z-index:6;gap:8px;background:rgba(255,253,245,.92);padding:8px;border-radius:22px" data-f="6">
+      <div class="choice" style="font-size:22px;padding:6px 14px"><span class="k">A</span><span>Gửi luôn biên bản AI soạn<span class="res">Thiếu ý kiến ông Bảy: biên bản sai</span></span></div>
+      <div class="choice right" style="font-size:22px;padding:6px 14px"><span class="k">B</span><span>Nghe lại đoạn ghi âm, bổ sung, đọc lại cho mọi người<span class="res">Đúng: người ký biên bản chịu trách nhiệm</span></span></div>
+    </div>
+    <i data-f="7" data-reveal=".choices" data-cls=".minutes .gap:done2" data-mood="sau:smile bay:smile" style="display:none"></i>
+    <div class="caption" data-f="8">Bác Sáu <b>quên thông báo</b> đang ghi âm. Lần sau: <b>nói trước khi ghi</b>.</div>
+    <div class="scene-title"><small>HOẠT CẢNH PHẦN 5</small>Biên bản họp dân của bác Sáu</div>
+  </div>
+  <aside class="notes">Hai lỗi: (1) không thông báo đang ghi âm; (2) AI bỏ sót ý kiến ông Bảy về rãnh thoát nước vì ông nói nhỏ, ngồi xa máy. Hỏi lớp: đã từng ghi âm cuộc họp mà không nói trước chưa?</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Lưu ý pháp lý khi ghi âm">
+  <h2>Ghi âm: <span class="no">ba điều không được quên</span></h2>
+  <ul class="bul" style="margin-top:16px">
+    <li data-f="1"><b>Thông báo</b> cho mọi người trước khi ghi</li>
+    <li data-f="2"><b>Không ghi âm, không đưa lên AI</b> nội dung thuộc bí mật nhà nước</li>
+    <li data-f="3">Xóa tệp ghi âm khi <b>không còn cần</b></li>
+  </ul>
+  <div class="law">Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 · Luật Bảo vệ bí mật nhà nước 117/2025/QH15</div>
+  <div class="crumb"><b>Phần 5</b> · Lưu ý pháp lý</div>
+  <aside class="notes">Giọng nói là dữ liệu cá nhân. Không đưa ra nhận định pháp lý ngoài nội dung tài liệu tập huấn; câu hỏi chuyên sâu chuyển bộ phận pháp chế.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide task" data-title="Bài 1: Gemini Live đóng vai" data-stage="p5-th1">
+  <div class="tk-head"><span class="lbl">BÀI 1 · 8 PHÚT · THEO CẶP</span><h2>Gemini Live: luyện một cuộc nói chuyện</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Mở <b>Live</b>, nói: “Đóng vai … để tôi luyện …”</li>
+      <li>Nói chuyện 3 phút</li>
+      <li>Hỏi: “Nhận xét cách tôi trả lời”</li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Một cuộc trò chuyện 3 phút</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Đổi sang nói tiếng Anh với khách</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>1 câu: điều học được</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 5</b> · Bài 1</div>
+  <aside class="notes">Gợi ý vai: phụ huynh phàn nàn (giáo viên), người dân hỏi thủ tục (cán bộ xã), hộ dân không đồng tình đóng quỹ (trưởng ấp).</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide task" data-title="Bài 2: ghi âm thành biên bản" data-stage="p5-th2">
+  <div class="tk-head"><span class="lbl">BÀI 2 · 12 PHÚT</span><h2>Từ tệp ghi âm mẫu đến biên bản</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Tải tệp ghi âm mẫu trong nhóm Zalo</li>
+      <li>Gemini → <b>+</b> → Tệp → chọn ghi âm</li>
+      <li>Câu lệnh biên bản (slide trước)</li>
+      <li>Nghe lại, <b>tìm ý bị sót</b></li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Biên bản đủ ý kiến từng người</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Bảng phân công: việc – người – hạn</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Biên bản + ý AI đã sót</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 5</b> · Bài 2</div>
+  <aside class="notes">Tệp mẫu do ban tổ chức ghi sẵn, người nói đã đồng ý. Không dùng ghi âm cuộc họp thật của cơ quan trong buổi tập huấn.</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Tạo hình minh họa">
+  <h2>Tạo hình minh họa: <span class="hl">mô tả, không chữ</span></h2>
+  <div class="prompt" data-f="1" style="margin-top:12px">Vẽ hình minh họa <span class="v">phong cách tranh màu nước</span>: <span class="k">các bé mầm non trồng cây trong sân trường, nắng sáng</span>. Tỷ lệ ngang. <b>Không có chữ trong hình.</b></div>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card good" data-f="2"><h3>Dùng cho</h3><p>Góc chủ đề, bài giảng, tờ thông báo</p></div>
+    <div class="card bad" data-f="3"><h3>Tránh</h3><p>Chữ trong hình (hay sai chính tả)</p></div>
+    <div class="card bad" data-f="4"><h3>Không</h3><p>Ảnh giả người thật, cảnh thật</p></div>
+  </div>
+  <div class="crumb"><b>Phần 5</b> · Tạo hình</div>
+  <aside class="notes">Chữ tiếng Việt trong hình AI tạo thường sai dấu; thêm chữ sau bằng Canva hoặc PowerPoint. Ảnh có thể khác mỗi lần tạo.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Hoạt cảnh: Bức tranh cho góc chủ đề" style="padding:0">
+  <div class="scene bg-school">
+    <div data-char="lan" id="lan2" style="left:60px;top:250px"></div>
+    <div class="bubble" data-f="1" data-mood="lan2:talk" style="left:210px;top:120px;max-width:320px;font-size:22px">Vẽ giúp tranh “Bé trồng cây” cho góc chủ đề.</div>
+    <div class="art" id="art1" style="left:560px;top:110px" data-f="2"><div class="sun"></div><div class="tree" style="left:60px"></div><div class="tree" style="left:200px"></div><div class="junk">Bé trồg câi</div><div class="lbl">Ảnh do AI tạo</div></div>
+    <i data-f="3" data-mood="lan2:shock" style="display:none"></i>
+    <div class="card bad" data-f="3" style="position:absolute;left:560px;top:370px;width:330px;padding:10px 16px;z-index:6"><p style="font-size:22px">Chữ trong hình <b>sai chính tả</b></p></div>
+    <div class="art" id="art2" style="left:910px;top:110px" data-f="4"><div class="sun"></div><div class="tree" style="left:60px"></div><div class="tree" style="left:200px"></div><div class="lbl">Ảnh do AI tạo</div></div>
+    <i data-f="5" data-cls="#art2:labeled" data-mood="lan2:smile" style="display:none"></i>
+    <div class="card good" data-f="5" style="position:absolute;left:910px;top:370px;width:330px;padding:10px 16px;z-index:6"><p style="font-size:22px">Tạo lại không chữ, <b>ghi nhãn</b></p></div>
+    <div class="caption" data-f="6">Hình AI tạo dùng công khai: ghi rõ <b>“Ảnh do AI tạo”</b>.</div>
+    <div class="scene-title"><small>HOẠT CẢNH PHẦN 5</small>Bức tranh cho góc chủ đề</div>
+  </div>
+  <aside class="notes">Hình minh họa phẳng là hình vẽ tượng trưng, không phải ảnh AI thật. Thay bằng ảnh chụp màn hình thật khi chuẩn bị bài.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Ghi nhãn nội dung AI tạo">
+  <h2>Ghi nhãn hình AI tạo</h2>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card" data-f="1"><h3>🏷️ Ghi rõ</h3><p>“Ảnh do AI tạo” dưới hình hoặc góc hình</p></div>
+    <div class="card" data-f="2"><h3>🚫 Không</h3><p>Hình giả người thật, giả sự kiện, gây hiểu lầm</p></div>
+  </div>
+  <div class="card gold" data-f="3" style="margin-top:20px"><p>Hình cho trẻ xem: chọn hình <b>an toàn, phù hợp lứa tuổi</b>.</p></div>
+  <div class="law">Luật Trí tuệ nhân tạo 134/2025/QH15</div>
+  <div class="crumb"><b>Phần 5</b> · Ghi nhãn</div>
+  <aside class="notes">Đọc kỹ quy định về ghi nhãn trong tài liệu tập huấn, chương 6. Không diễn giải thêm điều khoản ngoài tài liệu.</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide task" data-title="Bài 3: tạo hình minh họa" data-stage="p5-th3">
+  <div class="tk-head"><span class="lbl">BÀI 3 · 10 PHÚT</span><h2>Tạo một hình minh họa cho công việc</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Chọn việc: góc chủ đề, bài giảng, thông báo</li>
+      <li>Câu lệnh: phong cách + cảnh + <b>không chữ</b></li>
+      <li>Hỏi tiếp để sửa 1 chi tiết</li>
+      <li>Ghi nhãn “Ảnh do AI tạo”</li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>1 hình dùng được</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Google Lens: chụp cây, hỏi tên và cách chăm</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Hình + câu lệnh</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 5</b> · Bài 3</div>
+  <aside class="notes">Một số tài khoản có giới hạn số hình mỗi ngày. Hết lượt thì làm với bạn cùng nhóm.</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide task" data-title="Trò chơi: đoán câu lệnh" data-stage="p5-th4">
+  <div class="tk-head"><span class="lbl">TRÒ CHƠI · 5 PHÚT</span><h2>Đoán câu lệnh từ hình</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Trợ giảng chiếu 2 hình của học viên</li>
+      <li>Lớp đoán câu lệnh đã dùng</li>
+      <li>Người tạo đọc câu lệnh thật</li>
+    </ol></div>
+    <div class="tk-side"><div class="bigtimer"></div></div>
+  </div>
+  <div class="crumb"><b>Phần 5</b> · Trò chơi</div>
+  <aside class="notes">Theo outline: học viên chọn 1 trong 2 (Bài 3 hoặc trò chơi) nếu thiếu thời gian. Nhấn mạnh: câu lệnh càng cụ thể (phong cách, cảnh, ánh sáng, tỷ lệ) hình càng sát ý.</aside>
+</section>
+
+<!-- 13 -->
+<section class="slide quiz" data-title="Hỏi nhanh 9" data-q="q09" data-part="Phần 5" data-label="Câu 9" data-ans="A" data-time="45">
+  <div class="q-text">Trước khi ghi âm cuộc họp cần làm gì?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>Xin phép người dự họp, không ghi nội dung mật</span></div>
+    <div class="q-opt" data-k="B"><span>Ghi lén để mọi người nói tự nhiên</span></div>
+    <div class="q-opt" data-k="C"><span>Chỉ cần báo người chủ trì</span></div>
+  </div></div>
+  <div class="q-why">Giọng nói là <b>dữ liệu cá nhân</b>; bí mật nhà nước <b>không đưa lên AI</b>.</div>
+  <aside class="notes">Đáp án A.</aside>
+</section>
+
+<!-- 14 -->
+<section class="slide quiz" data-title="Hỏi nhanh 10" data-q="q10" data-part="Phần 5" data-label="Câu 10" data-ans="A" data-time="45">
+  <div class="q-text">Đăng ảnh do AI tạo lên trang thông tin của trường thì sao?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>Ghi rõ “Ảnh do AI tạo”</span></div>
+    <div class="q-opt" data-k="B"><span>Không cần ghi</span></div>
+    <div class="q-opt" data-k="C"><span>Chỉ ghi nếu ảnh có người thật</span></div>
+  </div></div>
+  <div class="q-why">Minh bạch: người xem cần biết hình do <b>AI tạo</b>.</div>
+  <aside class="notes">Đáp án A.</aside>
+</section>
+
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>

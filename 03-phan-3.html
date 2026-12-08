@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phần 3. NotebookLM: trợ lý hiểu tài liệu của mình – Tập huấn Ứng dụng AI cơ bản</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+.cmpT{position:absolute;left:330px;top:120px;width:640px;z-index:5}
+.cmpT table.t{font-size:22px}
+.cmpT .cite{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:#E8EAED;font-size:13px;font-weight:800;margin-left:4px;vertical-align:2px}
+.srcbox{position:absolute;left:330px;top:420px;width:640px;z-index:6;background:#FFFBEA;border:3px solid var(--gold);border-radius:16px;padding:14px 18px;font-size:22px;line-height:1.4;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.srcbox small{display:block;font-size:16px;color:#8A5A00;font-weight:800;letter-spacing:.5px}
+.studio{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:20px}
+.studio .card{text-align:center;padding:18px 12px}
+.studio .card h3{font-size:25px}
+.studio .card p{font-size:21px}
+</style>
+</head>
+<body data-prev="02-phan-2.html" data-next="04-phan-4.html">
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide dark cover" data-title="Phần 3 – Bìa" data-stage="p3-lt1">
+  <div class="blob" style="width:420px;height:420px;background:#7B4DFF;right:-60px;top:-80px"></div>
+  <div class="kicker">Phần 3 · 55 phút · 15 lý thuyết + 40 thực hành</div>
+  <div class="part-no">03</div>
+  <h1>NotebookLM: <em>trợ lý hiểu tài liệu</em> của mình</h1>
+  <div class="sub">Hỏi gì cũng chỉ ra được đoạn gốc</div>
+  <div data-char="tam" style="right:90px;bottom:60px"></div>
+  <aside class="notes">Ba đoạn lý thuyết, mỗi đoạn 5 phút, xen ba bài thực hành.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="NotebookLM là gì">
+  <h2>NotebookLM chỉ đọc <span class="hl">tài liệu mình đưa</span></h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card" data-f="1"><div class="ic">📄</div><h3>Mình nạp nguồn</h3><p>PDF, đường link, văn bản</p></div>
+    <div class="card" data-f="2"><div class="ic">💬</div><h3>Mình hỏi</h3><p>AI trả lời theo nguồn</p></div>
+    <div class="card gold" data-f="3"><div class="ic">①</div><h3>Có số trích dẫn</h3><p>Chạm vào: thấy <b>đoạn gốc</b></p></div>
+  </div>
+  <div class="grid g2" data-f="4" style="margin-top:22px">
+    <div class="card"><p><b>Gemini:</b> trả lời từ hiểu biết chung, thường không chỉ ra nguồn</p></div>
+    <div class="card good"><p><b>NotebookLM:</b> bám tài liệu, có trích dẫn để kiểm</p></div>
+  </div>
+  <div class="crumb"><b>Phần 3</b> · Khái niệm</div>
+  <aside class="notes">NotebookLM giảm nhiều nhưng không loại bỏ hoàn toàn sai sót: vẫn có thể hiểu sai, tóm thiếu, gán nhầm đoạn. Vì vậy phải chạm kiểm trích dẫn.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Bốn cách nạp nguồn">
+  <h2>Bốn cách nạp nguồn trên điện thoại</h2>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card" data-f="1"><h3>📎 Tải tệp lên</h3><p>PDF, Word đã tải từ Zalo</p></div>
+    <div class="card" data-f="2"><h3>🔗 Dán đường link</h3><p>Văn bản trên cổng thông tin</p></div>
+    <div class="card" data-f="3"><h3>📋 Dán văn bản</h3><p>Đoạn văn, tin nhắn</p></div>
+    <div class="card" data-f="4"><h3>↗ Chia sẻ</h3><p>Từ Zalo, trình duyệt sang NotebookLM</p></div>
+  </div>
+  <div class="card bad" data-f="5" style="margin-top:18px;padding:12px 20px"><p>Không nạp hồ sơ người dân, hồ sơ trẻ, tài liệu mật hay dự thảo chưa công bố.</p></div>
+  <div class="law">Luật 91/2025/QH15 · Luật 117/2025/QH15</div>
+  <div class="crumb"><b>Phần 3</b> · Nạp nguồn</div>
+  <aside class="notes">Mỗi sổ tay một chủ đề. Nguồn nạp vào cũng được gửi lên máy chủ của Google, nên áp dụng đúng quy tắc 5 thứ không đưa lên AI.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Làm mẫu: hỏi và chạm trích dẫn">
+  <h2><span class="tag">LÀM MẪU</span>Hỏi, rồi chạm vào số trích dẫn</h2>
+  <div class="grid" style="grid-template-columns:330px 1fr;gap:40px">
+    <div class="phone" style="position:relative;left:auto;top:auto;transform:scale(.86);transform-origin:top left">
+      <div class="scr"><div class="notch"></div><div class="hd nb"><span class="lg"></span>NotebookLM</div>
+        <div class="msgs">
+          <div class="msg me" data-f="1" data-type>Hồ sơ đăng ký khai sinh gồm những giấy tờ gì?</div>
+          <div class="msg ai" data-f="2">Theo tài liệu, hồ sơ gồm tờ khai theo mẫu <span class="cite">1</span> và giấy chứng sinh <span class="cite hot">2</span>; trường hợp không có giấy chứng sinh thì nộp giấy tờ thay thế <span class="cite">3</span>.</div>
+        </div>
+        <div class="srcpop" data-f="3"><b>Nguồn: Huong-dan-khai-sinh.pdf</b><br>“…nộp Giấy chứng sinh do cơ sở y tế cấp…”</div></div>
+    </div>
+    <div style="padding-top:20px"><p class="lead" data-f="3">Tự hỏi 3 câu:</p><ol class="num">
+      <li data-f="4">Đoạn gốc <b>có nói đúng</b> điều AI viết?</li>
+      <li data-f="5">AI có <b>bỏ sót điều kiện</b>?</li>
+      <li data-f="6">Con số <b>khớp từng chữ số</b>?</li></ol></div>
+  </div>
+  <div class="crumb"><b>Phần 3</b> · Kiểm trích dẫn</div>
+  <aside class="notes">Làm thật: tạo sổ tay, nạp một văn bản hướng dẫn đã công khai, hỏi một câu, chạm số trích dẫn. Khung điện thoại trên slide là phương án dự phòng; nội dung minh họa, không thay cho văn bản thật.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide task" data-title="Thực hành 1: sổ tay và kiểm trích dẫn" data-stage="p3-th1">
+  <div class="tk-head"><span class="lbl">THỰC HÀNH 1 · 12 PHÚT · THEO CẶP</span><h2>Tạo sổ tay, hỏi, kiểm trích dẫn</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Tạo sổ tay, nạp <b>2–3 nguồn mẫu</b> của nhóm</li>
+      <li>Hỏi <b>3 câu</b>; chạm kiểm <b>từng trích dẫn</b></li>
+      <li>Hỏi <b>1 câu tài liệu không có</b></li>
+      <li>Ghi lại NotebookLM trả lời thế nào</li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>1 nguồn, 3 câu hỏi đã kiểm</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Nạp thêm đường link; hỏi câu cần ghép 2 nguồn</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Ảnh 1 câu trả lời + đoạn gốc</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 3</b> · Thực hành 1</div>
+  <aside class="notes">Bộ nguồn theo nhóm: mầm non – tài liệu hướng dẫn chủ đề; tiểu học – bài học và tài liệu tham khảo; xã – văn bản hướng dẫn một thủ tục; ấp – chính sách mới. Mong đợi khi hỏi điều tài liệu không có: NotebookLM báo nguồn không có thông tin đó.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Studio: sản phẩm tạo tự động" data-stage="p3-lt2">
+  <h2>Studio: chạm một lần, có ngay</h2>
+  <div class="studio">
+    <div class="card" data-f="1"><div class="ic">📝</div><h3>Tóm tắt</h3><p>20 trang → 1 trang</p></div>
+    <div class="card" data-f="2"><div class="ic">🧠</div><h3>Sơ đồ tư duy</h3><p>Ý lớn, ý nhỏ</p></div>
+    <div class="card" data-f="3"><div class="ic">❓</div><h3>Câu hỏi, thẻ</h3><p>Ôn bài, tự kiểm tra</p></div>
+    <div class="card gold" data-f="4"><div class="ic">🎧</div><h3>Tổng quan âm thanh</h3><p>Như phát thanh, có tiếng Việt</p></div>
+    <div class="card gold" data-f="5"><div class="ic">🎬</div><h3>Tổng quan video</h3><p>Hình và giọng đọc</p></div>
+  </div>
+  <p class="lead" data-f="6" style="margin-top:24px">Âm thanh, video mất vài phút: <b>bấm tạo trước</b>, làm việc khác trong lúc chờ.</p>
+  <div class="crumb"><b>Phần 3</b> · Studio</div>
+  <aside class="notes">Một số tính năng có trên bản web trước bản điện thoại; khi không thấy, mở notebooklm.google.com bằng trình duyệt điện thoại.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide dark" data-title="Nghe thử tổng quan âm thanh">
+  <h2>🎧 Nghe thử 30 giây</h2>
+  <p class="lead">Tổng quan âm thanh tạo sẵn từ văn bản hướng dẫn mẫu</p>
+  <div class="shot" style="height:300px;margin-top:20px;background:#13284A;color:#C4D2E8;border-color:#4D6A96"><span class="ph">🔊</span><b style="color:#FFC627">Tệp âm thanh dự phòng</b>Đặt tệp vào thư mục <code>Slides/media/</code> và chèn trình phát tại đây (chạy ngoại tuyến)</div>
+  <p class="lead" data-f="1" style="margin-top:22px">Trước khi chia sẻ: kiểm <b>ít nhất 1 ý</b> với tài liệu gốc; ghi “Nội dung do AI tổng hợp”.</p>
+  <div class="crumb"><b>Phần 3</b> · Tổng quan âm thanh</div>
+  <aside class="notes">Tạo sẵn 1 tổng quan âm thanh và 1 video tổng quan trước buổi học để dự phòng. Âm thanh cũng có thể thiếu ý hoặc nói sai.</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Quy tắc trích dẫn">
+  <div class="badge-legal" style="background:var(--blue)">QUY TẮC</div>
+  <p class="quote" style="margin-top:30px">Không có trích dẫn, hoặc trích dẫn <span class="no">không khớp</span>, thì <span class="no">không dùng</span>.</p>
+  <div class="grid g2" style="margin-top:34px" data-f="1">
+    <div class="card"><p>Ý không có trích dẫn = <b>không lấy từ tài liệu</b> của mình</p></div>
+    <div class="card"><p>Kiểm như chatbot thường: <b>3 bước</b> ở Phần 1</p></div>
+  </div>
+  <div class="crumb"><b>Phần 3</b> · Quy tắc</div>
+  <aside class="notes">Hết đoạn lý thuyết 2. Nhắc: bấm tạo tổng quan âm thanh ngay đầu bài thực hành.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide task" data-title="Thực hành 2: âm thanh, tóm tắt, sơ đồ" data-stage="p3-th2">
+  <div class="tk-head"><span class="lbl">THỰC HÀNH 2 · 12 PHÚT</span><h2>Tổng quan âm thanh, tóm tắt, sơ đồ tư duy</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Mở thẻ <b>Studio</b>, bấm tạo <b>tổng quan âm thanh</b> trước</li>
+      <li>Tạo <b>bản tóm tắt</b>, đọc</li>
+      <li>Tạo <b>sơ đồ tư duy</b>, mở các nhánh</li>
+      <li>Chọn 1 ý, <b>kiểm với nguồn gốc</b></li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Tóm tắt + sơ đồ; 1 ý đã kiểm</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>5 câu hỏi ôn tập hoặc thẻ ghi nhớ</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Ảnh sơ đồ tư duy</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 3</b> · Thực hành 2</div>
+  <aside class="notes">Tổng quan âm thanh chạy nền; nghe thử ở cuối Thực hành 3.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Hoạt cảnh: Ba báo giá máy chiếu" data-stage="p3-lt3" style="padding:0">
+  <div class="scene bg-office">
+    <div class="flag" style="left:60px;top:70px">★</div>
+    <div data-char="tam" id="tam" style="left:60px;top:250px"></div>
+    <div class="cmpT" data-f="1">
+      <table class="t"><tr><th>Báo giá (giả lập)</th><th>Giá gồm VAT</th><th>Bảo hành</th><th>Giao hàng</th></tr>
+        <tr><td>Công ty A</td><td>18,9 triệu<span class="cite">1</span></td><td>12 tháng<span class="cite">2</span></td><td>7 ngày<span class="cite">3</span></td></tr>
+        <tr><td>Công ty B</td><td>17,5 triệu<span class="cite">4</span></td><td class="badcell">24 tháng<span class="cite">5</span></td><td>10 ngày<span class="cite">6</span></td></tr>
+        <tr><td>Công ty C</td><td>19,2 triệu<span class="cite">7</span></td><td>18 tháng<span class="cite">8</span></td><td>5 ngày<span class="cite">9</span></td></tr></table>
+    </div>
+    <div class="card" data-f="2" data-mood="tam:talk" style="position:absolute;right:30px;top:120px;width:250px;z-index:6;padding:14px"><p style="font-size:24px"><b>Lớp tìm ô sai</b> trong 1 phút!</p></div>
+    <i data-f="3" data-cls=".badcell:cell-bad" data-mood="tam:shock" style="display:none"></i>
+    <div class="srcbox" data-f="3"><small>ĐOẠN GỐC ⑤ – BÁO GIÁ CÔNG TY B</small>“Bảo hành 24 tháng <b>đối với bóng đèn</b>, 12 tháng đối với thân máy.”</div>
+    <div class="caption" data-f="4" data-mood="tam:smile">AI chỉ giúp lập bảng. <b>Người quyết định vẫn là mình.</b></div>
+    <div class="scene-title"><small>HOẠT CẢNH PHẦN 3</small>Ba báo giá máy chiếu</div>
+  </div>
+  <aside class="notes">Bước 2: đếm 60 giây (đồng hồ điện thoại), lớp chỉ ra ô nghi ngờ. Bước 3: ô bảo hành của Công ty B bỏ sót điều kiện “đối với bóng đèn”. Nếu không chạm kiểm, đề xuất gửi lãnh đạo đã sai. Giá và tên công ty là giả lập.</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Câu lệnh so sánh tài liệu">
+  <h2>Câu lệnh lập bảng so sánh</h2>
+  <div class="prompt" data-f="1" style="margin-top:16px">So sánh 3 báo giá theo bảng: nhà cung cấp, giá gồm VAT, bảo hành, điều kiện giao hàng. Mỗi ô ghi trích dẫn. Ô nào tài liệu không ghi thì viết “không có thông tin”.</div>
+  <ol class="num" style="margin-top:18px">
+    <li data-f="2">Kiểm <b>ít nhất 2 ô</b>: giá và bảo hành</li>
+    <li data-f="3">Tự viết <b>đề xuất 3 câu</b> bằng lời của mình</li>
+  </ol>
+  <div class="crumb"><b>Phần 3</b> · So sánh tài liệu</div>
+  <aside class="notes">Dùng được cho báo giá, phương án, tài liệu tham khảo. Hết đoạn lý thuyết 3.</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide task" data-title="Thực hành 3: so sánh 3 tài liệu" data-stage="p3-th3">
+  <div class="tk-head"><span class="lbl">THỰC HÀNH 3 · 16 PHÚT · THEO CẶP</span><h2>So sánh 3 tài liệu để chọn phương án</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Sổ tay mới, nạp <b>3 tài liệu</b> <i>(12')</i></li>
+      <li>Lập <b>bảng so sánh</b> có trích dẫn</li>
+      <li>Chạm kiểm <b>2 ô bất kỳ</b>; ô sai thì yêu cầu sửa</li>
+      <li>Đề xuất lựa chọn, ghi lý do</li>
+      <li>Nghe 1 phút âm thanh; 1–2 cặp chia sẻ <i>(4')</i></li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Bảng có trích dẫn, kiểm 2 ô</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Thêm cột “điểm cần hỏi lại nhà cung cấp”</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Bảng + đề xuất + “đã kiểm ô …”</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 3</b> · Thực hành 3</div>
+  <aside class="notes">Bộ 3 báo giá máy chiếu (xã) hoặc 2–3 tài liệu tham khảo (giáo viên). Cuối chặng: 2 câu hỏi nhanh.</aside>
+</section>
+
+<!-- 13 -->
+<section class="slide quiz" data-title="Hỏi nhanh 5" data-q="q05" data-part="Phần 3" data-label="Câu 5" data-ans="B" data-time="45">
+  <div class="q-text">NotebookLM đưa ra một câu trả lời <b>không có số trích dẫn</b>. Xử lý thế nào?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>Dùng được</span></div>
+    <div class="q-opt" data-k="B"><span>Không dùng; kiểm lại trong nguồn</span></div>
+    <div class="q-opt" data-k="C"><span>Dùng nếu thấy hợp lý</span></div>
+  </div></div>
+  <div class="q-why">Ý không có trích dẫn <b>không lấy từ tài liệu</b> của mình.</div>
+  <aside class="notes">Đáp án B.</aside>
+</section>
+
+<!-- 14 -->
+<section class="slide quiz" data-title="Hỏi nhanh 6" data-q="q06" data-part="Phần 3" data-label="Câu 6" data-ans="B" data-time="45">
+  <div class="q-text">Hỏi một điều tài liệu không có. Câu trả lời đúng mong đợi là gì?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>AI tự bổ sung từ hiểu biết chung</span></div>
+    <div class="q-opt" data-k="B"><span>AI báo nguồn không có thông tin đó</span></div>
+    <div class="q-opt" data-k="C"><span>AI trả lời gần đúng</span></div>
+  </div></div>
+  <div class="q-why">Như cô Lan hỏi tiền ăn bán trú: tài liệu không có → <b>hỏi kế toán</b>.</div>
+  <aside class="notes">Đáp án B.</aside>
+</section>
+
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>

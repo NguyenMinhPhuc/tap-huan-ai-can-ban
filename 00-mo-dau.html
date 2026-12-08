@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mở đầu – Tập huấn Ứng dụng AI cơ bản</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+.wclock.late .m{transform:rotate(270deg)}.wclock.late .h{transform:rotate(255deg)}
+.wclock .h{transform:rotate(240deg)}
+.cmp{position:absolute;right:40px;top:96px;width:430px;z-index:6}
+.cmp .row{display:flex;justify-content:space-between;align-items:center;background:#fff;border-radius:16px;padding:12px 18px;margin-bottom:12px;font-size:26px;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.cmp .row b{font-size:34px;white-space:nowrap}
+.flow{display:flex;align-items:center;gap:12px;margin:26px 0}
+.flow .st{flex:1;background:#fff;border-radius:18px;padding:18px;text-align:center;box-shadow:0 8px 22px rgba(11,77,162,.1);border-top:8px solid var(--sky)}
+.flow .st .ic{font-size:54px}.flow .st b{display:block;font-size:30px;margin-top:6px}
+.flow .ar{font-size:40px;color:#9AAAC0}
+.who{position:relative;height:300px}
+</style>
+</head>
+<body data-next="01-phan-1.html">
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide dark cover" data-title="Bìa" data-stage="md-lt">
+  <div class="blob" style="width:420px;height:420px;background:#1E6FE0;right:-80px;top:-60px"></div>
+  <div class="blob" style="width:320px;height:320px;background:#8C1D40;right:260px;bottom:-120px;animation-delay:-3s"></div>
+  <div class="kicker">Tập huấn 5 giờ · Mỗi người một chiếc điện thoại</div>
+  <h1>Ứng dụng <em>AI</em> cơ bản trong công việc hằng ngày</h1>
+  <div class="sub">Dành cho giáo viên mầm non, tiểu học; cán bộ xã, phường; cán bộ ấp, khu phố</div>
+  <div class="meta"><div>Báo cáo viên<b>ThS. Nguyễn Minh Phúc</b></div><div>Đơn vị<b>Khoa CNTT – Trường Đại học Lạc Hồng</b></div></div>
+  <div data-char="lan" class="sm" style="right:250px;bottom:70px"></div>
+  <div data-char="sau" class="sm" style="right:70px;bottom:70px"></div>
+  <aside class="notes">Nhấn <b>T</b> khi bắt đầu buổi học để đồng hồ chặng chạy. Chào lớp, giới thiệu ngắn bản thân và trợ giảng (1 phút). Nhắc mọi người đặt điện thoại trên bàn, đã sạc, đã đăng nhập Google.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Hoạt cảnh: Tối thứ Sáu của cô Lan" style="padding:0">
+  <div class="scene bg-home">
+    <div class="win night" style="left:40px;top:120px;width:230px"></div>
+    <div class="wclock" id="clk" style="left:330px;top:110px"><div class="h"></div><div class="m"></div><div class="t">20:00</div></div>
+    <div class="desk"></div>
+    <div data-char="lan" id="lan" style="left:60px;top:200px"></div>
+    <div class="bubble think" style="left:220px;top:250px;max-width:290px" data-f="1">30 phụ huynh… phải nhắn lịch họp cho từng người.</div>
+    <div class="phone" style="left:500px;top:90px;transform:scale(.9);transform-origin:top left">
+      <div class="scr"><div class="notch"></div><div class="hd"><span class="lg"></span>Gemini</div>
+        <div class="msgs">
+          <div class="msg me" data-f="3" data-type>Tôi là giáo viên lớp Chồi 2. Hãy viết tin nhắn mời phụ huynh họp đầu năm. Chuyện là: 17 giờ 30 thứ Sáu 18/9, tại lớp; bàn kế hoạch năm học, tiền ăn bán trú. Viết ra khoảng 60 chữ, thân thiện, gửi Zalo.</div>
+          <div class="msg ai" data-f="4" data-type>Kính gửi quý phụ huynh lớp Chồi 2! Lớp trân trọng mời quý phụ huynh dự họp đầu năm lúc 17 giờ 30 thứ Sáu (18/9) tại phòng lớp, bàn kế hoạch năm học và tiền ăn bán trú. Rất mong quý phụ huynh sắp xếp tham dự. Cảm ơn quý phụ huynh!</div>
+        </div><div class="inp"><i>Hỏi Gemini</i><i>🎤</i></div></div>
+    </div>
+    <div class="cmp">
+      <div class="row" data-f="2" data-cls="#clk:late" data-mood="lan:sad"><span>Tự soạn từng tin</span><b class="no">45 phút</b></div>
+      <div class="row" data-f="5" data-mood="lan:smile"><span>AI soạn + mình đọc lại</span><b class="ok">5 + 3 phút</b></div>
+      <div class="row" data-f="6" style="display:block;font-size:24px">Cô Lan tiết kiệm bao nhiêu phút?<br><b style="font-size:24px">A. 10 · B. 37 · C. 45</b></div>
+      <div class="row" data-f="7" style="background:#E8F8EF;border:3px solid var(--green)"><span>Đáp án <b>B</b></span><b class="ok">37 phút</b></div>
+    </div>
+    <div class="scene-title"><small>HOẠT CẢNH MỞ ĐẦU</small>Tối thứ Sáu của cô Lan</div>
+    <div class="caption" data-f="7" style="left:auto;right:40px;transform:none;max-width:430px;font-size:24px;bottom:40px">Bước <b>đọc lại 3 phút</b> không được bỏ: người gửi là cô Lan, không phải AI.</div>
+  </div>
+  <aside class="notes">Bước 6: dừng lại, cho lớp đoán (giơ tay A/B/C). 45 − (5 + 3) = 37 phút. Nhấn mạnh 3 phút đọc lại là bắt buộc, đây là mạch xuyên suốt cả buổi: AI soạn, người dùng kiểm và chịu trách nhiệm.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Màn khởi động: nói một câu, có ngay thông báo">
+  <h2><span class="tag">LÀM MẪU</span>Nói một câu, có ngay thông báo</h2>
+  <p class="lead">Giảng viên nói vào điện thoại; Gemini soạn trong khoảng 30 giây.</p>
+  <div class="grid g2" style="align-items:start">
+    <div>
+      <div class="card" data-f="1"><div class="ic">🎤</div><p>“Viết thông báo họp tổ dân phố <b>19 giờ thứ Bảy</b> tại nhà văn hóa ấp, bàn <b>vệ sinh đường làng</b>, khoảng 60 chữ, để đọc loa.”</p></div>
+      <div class="card gold" data-f="3" style="margin-top:18px"><p><b>Hôm nay mọi người sẽ làm được như vậy</b> với chính việc của mình.</p></div>
+    </div>
+    <div class="phone" style="position:relative;left:auto;top:auto;margin:-40px auto 0;transform:scale(.86);transform-origin:top center">
+      <div class="scr"><div class="notch"></div><div class="hd"><span class="lg"></span>Gemini</div>
+        <div class="msgs">
+          <div class="msg ai" data-f="2" data-type>THÔNG BÁO: 19 giờ thứ Bảy này, tổ dân phố họp tại nhà văn hóa ấp để bàn việc vệ sinh đường làng. Mời mỗi hộ cử một người tham dự đúng giờ. Mọi ý kiến đóng góp xin gửi trực tiếp tại buổi họp. Trân trọng cảm ơn bà con!</div>
+        </div><div class="inp"><i>Hỏi Gemini</i><i>🎤</i></div></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Mở đầu</b> · Màn khởi động</div>
+  <aside class="notes">Làm thật trên điện thoại, chiếu màn hình điện thoại lên máy chiếu. Slide này là phương án dự phòng khi mất mạng. Đọc to kết quả để lớp nghe; chỉ ra chỗ cần sửa (nếu có) để mở đầu thói quen đọc lại.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Bốn người bạn đồng hành">
+  <h2>Bốn người bạn đồng hành</h2>
+  <p class="lead">Mỗi phần có một tình huống của họ, cũng là việc của chúng ta.</p>
+  <div class="grid g4" style="margin-top:8px">
+    <div data-f="1"><div class="who"><div data-char="lan" style="left:0;top:0"></div></div><p style="font-size:24px;margin-top:40px;text-align:center">Nhắn 30 phụ huynh, viết thông báo</p></div>
+    <div data-f="2"><div class="who"><div data-char="hung" style="left:0;top:0"></div></div><p style="font-size:24px;margin-top:40px;text-align:center">Phiếu bài tập, nhận xét học sinh</p></div>
+    <div data-f="3"><div class="who"><div data-char="tam" style="left:0;top:0"></div></div><p style="font-size:24px;margin-top:40px;text-align:center">Giấy mời, báo cáo, văn bản</p></div>
+    <div data-f="4"><div class="who"><div data-char="sau" style="left:0;top:0"></div></div><p style="font-size:24px;margin-top:40px;text-align:center">Thông báo họp dân, đọc loa</p></div>
+  </div>
+  <div class="crumb"><b>Mở đầu</b> · Nhân vật</div>
+  <aside class="notes">Nhân vật và số liệu đều là giả lập. Hỏi nhanh: “Ai giống cô Lan? Ai giống anh Tâm?” để học viên tự nhận nhóm.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Sau 5 giờ, mỗi người mang về">
+  <h2>Sau 5 giờ, mỗi người mang về</h2>
+  <div class="grid g3" style="margin-top:20px">
+    <div class="card" data-f="1"><div class="ic">✍️</div><h3>Ra lệnh rõ ràng</h3><p>Câu lệnh 4 bước, hỏi tiếp</p></div>
+    <div class="card" data-f="2"><div class="ic">📚</div><h3>Hỏi tài liệu của mình</h3><p>NotebookLM có trích dẫn</p></div>
+    <div class="card" data-f="3"><div class="ic">📊</div><h3>Báo cáo có số</h3><p>Số đã kiểm bằng máy tính</p></div>
+    <div class="card" data-f="4"><div class="ic">🎙️</div><h3>Giọng nói, ghi âm</h3><p>Biên bản nháp, hình minh họa</p></div>
+    <div class="card" data-f="5"><div class="ic">🛡️</div><h3>Kiểm chứng, tự vệ</h3><p>Bắt lỗi AI, chống lừa đảo</p></div>
+    <div class="card gold" data-f="6"><div class="ic">📅</div><h3>Kế hoạch 3 dòng</h3><p>Câu lệnh đã chạy thử</p></div>
+  </div>
+  <div class="crumb"><b>Mở đầu</b> · Mục tiêu</div>
+  <aside class="notes">Đọc nhanh 6 mục tiêu, nhấn mạnh mục cuối: ai cũng rời lớp với một kế hoạch cụ thể và câu lệnh đã chạy thử.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide" data-title="Nhịp học: nói ngắn, làm ngay">
+  <h2>Nhịp học: nói ngắn, làm ngay</h2>
+  <div class="flow">
+    <div class="st" data-f="1"><div class="ic">👀</div><b>Xem</b></div><div class="ar">➜</div>
+    <div class="st" data-f="2"><div class="ic">🤝</div><b>Làm theo</b></div><div class="ar">➜</div>
+    <div class="st" data-f="3"><div class="ic">📱</div><b>Tự làm</b></div><div class="ar">➜</div>
+    <div class="st" data-f="4" style="border-top-color:var(--green)"><div class="ic">✅</div><b>Kiểm chứng</b></div>
+  </div>
+  <div class="grid g3">
+    <div class="card" data-f="5"><h3>30% nghe · <span class="ok">70% làm</span></h3><p>Mỗi đoạn nói ≤ 7 phút</p></div>
+    <div class="card" data-f="6"><h3>Hai mức bài</h3><p><b>Cơ bản</b> ai cũng làm · <b>Thử thách</b> cho người nhanh</p></div>
+    <div class="card" data-f="7"><h3>Sản phẩm</h3><p>Gửi vào <b>nhóm Zalo lớp</b></p></div>
+  </div>
+  <div class="crumb"><b>Mở đầu</b> · Cách học</div>
+  <aside class="notes">Đồng hồ ở góc phải trên cho biết đang là LÝ THUYẾT hay THỰC HÀNH; thanh dưới cùng là lịch cả buổi. Người lớn tuổi: ưu tiên nói thay gõ, ngồi gần trợ giảng, chỉ cần mức Cơ bản.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Lịch trình buổi học">
+  <h2>Lịch trình buổi học</h2>
+  <div class="sched-chart" style="margin-top:8px;font-size:24px"></div>
+  <div class="crumb"><b>Mở đầu</b> · Lịch trình</div>
+  <aside class="notes">Hai lần giải lao 15 phút. Thời gian thực tế từng chặng được ghi tự động; cuối buổi xuất ở trang Mục lục để báo cáo tỷ lệ lý thuyết/thực hành.</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide task" data-title="Thực hành mở đầu: Việc của tôi" data-stage="md-th">
+  <div class="tk-head"><span class="lbl">THỰC HÀNH · 10 PHÚT</span><h2>Việc của tôi</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li><b>Quét mã QR</b> khảo sát nhanh: đã dùng AI chưa? máy Android hay iPhone? <i>(3')</i></li>
+      <li>Ghi <b>2 việc lặp lại, tốn thời gian nhất</b>, gửi nhóm Zalo <i>(4')</i></li>
+      <li>Mở Gemini, <b>nói</b> câu lệnh đầu tiên cho 1 việc <i>(3')</i></li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Nói 1 câu, đọc kết quả</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Hỏi tiếp: “Ngắn lại, để gửi Zalo”</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Ảnh phiếu “Việc của tôi”</div>
+      <div style="display:flex;gap:12px"><div class="shot" style="width:150px;height:150px;font-size:15px"><span class="ph">▦</span>QR khảo sát</div><div class="bigtimer" style="flex:1"></div></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Mở đầu</b> · Thực hành</div>
+  <aside class="notes">Trợ giảng xem kết quả khảo sát để chia chỗ theo loại máy và xử lý ngay lỗi đăng nhập trong 10 phút đầu. Hai việc trong phiếu sẽ được dùng lại ở Phần 2 và kế hoạch cuối buổi.</aside>
+</section>
+
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>

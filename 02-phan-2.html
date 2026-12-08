@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phần 2. Ra lệnh cho AI, hồ sơ cá nhân và Gem – Tập huấn Ứng dụng AI cơ bản</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+.step4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:18px}
+.step4 .s{border-radius:18px;padding:18px;color:#fff;min-height:210px}
+.step4 .s b{display:block;font-size:34px;font-weight:900}
+.step4 .s i{display:block;font-style:normal;font-size:26px;margin:8px 0;opacity:.95}
+.step4 .s span{font-size:22px;opacity:.9}
+.step4 .s1{background:#B8860B}.step4 .s2{background:#188038}.step4 .s3{background:#1E6FE0}.step4 .s4{background:#B0306A}
+.phone .msgs .msg{font-size:15.5px}
+.lbl-top{position:absolute;z-index:6;font-weight:900;font-size:22px;padding:6px 16px;border-radius:20px;color:#fff}
+.quiz.small .q-opt{font-size:22px}
+.prof li{font-size:27px!important}
+.gemc{border-radius:18px;padding:16px 18px;background:#F3EEFF;border:2px solid #CDBBFF}
+.gemc b{display:block;font-size:28px;color:var(--gem)}.gemc span{font-size:22px;color:#3A3550}
+</style>
+</head>
+<body data-prev="01-phan-1.html" data-next="03-phan-3.html">
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide dark cover" data-title="Phần 2 – Bìa" data-stage="p2-lt1">
+  <div class="blob" style="width:420px;height:420px;background:#188038;right:-60px;top:-80px"></div>
+  <div class="kicker">Phần 2 · 50 phút · 15 lý thuyết + 35 thực hành</div>
+  <div class="part-no">02</div>
+  <h1>Ra lệnh cho AI, <em>hồ sơ cá nhân</em> và Gem</h1>
+  <div class="sub">Nói rõ một lần, dùng lại nhiều lần</div>
+  <div data-char="sau" style="right:90px;bottom:60px"></div>
+  <aside class="notes">Lấy luôn việc thật học viên đã gửi trong phiếu “Việc của tôi” để làm mẫu.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="Hoạt cảnh: Hai câu lệnh, hai kết quả" style="padding:0">
+  <div class="scene bg-hall">
+    <div class="sign" style="left:470px;top:24px">NHÀ VĂN HÓA ẤP 3</div>
+    <div data-char="sau" id="sau" class="sm" style="left:20px;top:420px"></div>
+    <div class="lbl-top" style="left:215px;top:92px;background:var(--red)" data-f="1">Câu lệnh sơ sài</div>
+    <div class="phone" style="left:180px;top:130px;transform:scale(.88);transform-origin:top left" data-f="1">
+      <div class="scr"><div class="notch"></div><div class="hd"><span class="lg"></span>Gemini</div>
+        <div class="msgs">
+          <div class="msg me" data-f="1" data-type>Viết thông báo họp dân.</div>
+          <div class="msg ai" data-f="2" data-type>THÔNG BÁO V/v tổ chức cuộc họp nhân dân. Căn cứ tình hình thực tế, Ban điều hành trân trọng thông báo tổ chức cuộc họp. Thời gian: [Thời gian]. Địa điểm: [Địa điểm]. Nội dung: [Nội dung]. Đề nghị các hộ tham dự đầy đủ, đúng giờ.</div>
+        </div></div>
+    </div>
+    <div class="lbl-top" style="left:555px;top:92px;background:var(--green)" data-f="3">Câu lệnh 4 bước</div>
+    <div class="phone" style="left:520px;top:130px;transform:scale(.88);transform-origin:top left" data-f="3">
+      <div class="scr"><div class="notch"></div><div class="hd"><span class="lg"></span>Gemini</div>
+        <div class="msgs">
+          <div class="msg me" data-f="3" data-type>Tôi là trưởng ấp 3. Hãy viết thông báo họp dân. Chuyện là: bàn làm lại 300 m đường bê tông từ nhà văn hóa đến cầu Ông Bảy; 19 giờ thứ Bảy tại nhà văn hóa ấp; mỗi hộ 1 người. Viết ra khoảng 120 chữ, giọng gần gũi, để đọc loa.</div>
+          <div class="msg ai" data-f="4" data-type>Bà con ấp 3 thân mến! 19 giờ thứ Bảy này, ấp họp tại nhà văn hóa để bàn việc làm lại 300 mét đường bê tông từ nhà văn hóa đến cầu Ông Bảy. Mỗi hộ cử một người đến góp ý nhé. Con đường đẹp là nhờ ý kiến của mọi nhà!</div>
+        </div></div>
+    </div>
+    <div style="position:absolute;right:30px;top:120px;width:340px;z-index:6">
+      <div class="card" data-f="5" data-mood="sau:talk"><p><b>Lớp chọn:</b> bước nào làm kết quả tốt hơn?</p></div>
+      <div class="card good" data-f="6" data-mood="sau:smile" style="margin-top:14px"><p><b>Bối cảnh</b> (giờ, nơi, chuyện gì) và <b>yêu cầu đầu ra</b> (độ dài, giọng, đọc loa).</p></div>
+    </div>
+    <div class="scene-title"><small>HOẠT CẢNH PHẦN 2</small>Hai câu lệnh, hai kết quả</div>
+  </div>
+  <aside class="notes">Câu lệnh sơ sài cho ra văn bản như công văn, còn để trống [Thời gian], [Địa điểm]. Câu lệnh 4 bước cho ra thông báo như chính bác Sáu nói; bác chỉ sửa một chữ.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Công thức 4 bước">
+  <h2>Công thức 4 bước</h2>
+  <div class="step4">
+    <div class="s s1" data-f="1"><b>VAI</b><i>“Tôi là…”</i><span>Mình là ai</span></div>
+    <div class="s s2" data-f="2"><b>VIỆC</b><i>“Hãy…”</i><span>Cần làm gì</span></div>
+    <div class="s s3" data-f="3"><b>BỐI CẢNH</b><i>“Chuyện là…”</i><span>Ai, khi nào, ở đâu</span></div>
+    <div class="s s4" data-f="4"><b>YÊU CẦU ĐẦU RA</b><i>“Viết ra…”</i><span>Dài bao nhiêu, giọng gì, gửi đâu</span></div>
+  </div>
+  <p class="lead" data-f="5" style="margin-top:26px">Hay bị quên nhất: <b>bối cảnh</b>. Thiếu bối cảnh, AI tự điền.</p>
+  <div class="law">Google, Prompting Guide 101: vai trò – nhiệm vụ – bối cảnh – định dạng</div>
+  <div class="crumb"><b>Phần 2</b> · Công thức 4 bước</div>
+  <aside class="notes">Không phải câu lệnh nào cũng cần đủ 4 bước; việc càng quan trọng càng nên viết đủ.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Làm mẫu với việc của học viên">
+  <h2><span class="tag">LÀM MẪU</span>Với chính việc của anh chị</h2>
+  <p class="lead">Lấy 1 việc trong phiếu “Việc của tôi”, điền vào khung:</p>
+  <div class="prompt" data-f="1"><span class="v">Tôi là</span> [vai của mình]. <span class="k">Hãy</span> [việc cần làm]. <span class="b">Chuyện là:</span> [ai, khi nào, ở đâu, chuyện gì]. <span class="o">Viết ra</span> [độ dài, giọng văn, gửi đâu].</div>
+  <div class="grid g2" style="margin-top:22px">
+    <div class="card" data-f="2"><p>🎤 <b>Nói thay vì gõ</b>: bấm micro, nói đủ 4 phần</p></div>
+    <div class="card" data-f="3"><p>📝 Câu lệnh dài: soạn trong <b>Zalo “Cloud của tôi”</b> rồi dán</p></div>
+  </div>
+  <div class="crumb"><b>Phần 2</b> · Làm mẫu</div>
+  <aside class="notes">Chọn 1 việc của học viên trong nhóm Zalo, nói câu lệnh sơ sài trước, rồi câu lệnh đủ 4 bước; so sánh hai kết quả trên màn hình.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="Hỏi tiếp để chỉnh">
+  <h2>Chưa vừa ý? <span class="ok">Hỏi tiếp</span>, đừng hỏi lại từ đầu</h2>
+  <div style="margin-top:22px">
+    <span class="chip" data-f="1">Ngắn lại</span><span class="chip" data-f="1">Trang trọng hơn</span><span class="chip" data-f="2">Chuyển thành bảng</span>
+    <span class="chip" data-f="2">Cho 3 phương án</span><span class="chip" data-f="3">Viết để gửi Zalo</span><span class="chip" data-f="3">Thêm lời cảm ơn</span>
+  </div>
+  <div class="card gold" data-f="4" style="margin-top:30px"><p style="font-size:30px">Cô Lan: “Ngắn lại còn 50 chữ.” → “Thêm câu nhắc mang sổ liên lạc.” <b>2 lượt là xong.</b></p></div>
+  <div class="crumb"><b>Phần 2</b> · Hỏi tiếp</div>
+  <aside class="notes">AI nhớ những gì đã nói trong cùng cuộc trò chuyện, nên sửa dựa trên bản trước nhanh hơn hỏi lại từ đầu. Hết đoạn lý thuyết 1.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide task" data-title="Thực hành 1: hai bài câu lệnh" data-stage="p2-th1">
+  <div class="tk-head"><span class="lbl">THỰC HÀNH 1 · 15 PHÚT</span><h2>Hai việc thật, mỗi việc một câu lệnh 4 bước</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Chọn <b>2 việc</b> trong phiếu “Việc của tôi”</li>
+      <li>Viết (hoặc nói) câu lệnh <b>đủ 4 bước</b></li>
+      <li><b>Hỏi tiếp ít nhất 2 lần</b> để chỉnh</li>
+      <li>Đọc kỹ: ngày giờ, tên, số tiền</li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>1 việc, đủ 4 bước, 2 lần hỏi tiếp</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Việc thứ hai; yêu cầu “cho 3 phương án”</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Câu lệnh + bản tốt nhất</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 2</b> · Thực hành 1</div>
+  <aside class="notes">Chưa có việc thật thì dùng bài theo nhóm: mầm non – thư mời họp phụ huynh; tiểu học – phiếu bài tập 3 mức; xã – dự thảo giấy mời; ấp – thông báo họp dân, tin đọc loa. Không dùng thông tin cá nhân thật.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide" data-title="Lưu ý cho cán bộ xã: rà thể thức">
+  <div class="badge-legal">⚖ DÀNH CHO CÁN BỘ XÃ, PHƯỜNG</div>
+  <h2>Văn bản hành chính AI soạn: <span class="no">phải rà thể thức</span></h2>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card bad" data-f="1"><h3>AI hay sai</h3><ul class="bul"><li>Quốc hiệu, tiêu ngữ</li><li>Số và ký hiệu</li><li>Nơi nhận; căn cứ</li></ul></div>
+    <div class="card good" data-f="2"><h3>Cách làm</h3><ul class="bul"><li>Dán <b>mẫu đúng thể thức</b> của cơ quan</li><li>Dặn: không tự đặt số, không tự thêm căn cứ</li></ul></div>
+  </div>
+  <div class="law">Nghị định 30/2020/NĐ-CP về công tác văn thư, Phụ lục I</div>
+  <div class="crumb"><b>Phần 2</b> · Thể thức văn bản</div>
+  <aside class="notes">Mẹo: dán mẫu văn bản đúng thể thức (đã bỏ thông tin cá nhân) vào Gem để AI làm theo mỗi lần. Căn cứ pháp lý AI gợi ý phải tra lại từng văn bản (Phần 6).</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Hồ sơ cá nhân 5 dòng" data-stage="p2-lt2">
+  <h2>Hồ sơ cá nhân 5 dòng</h2>
+  <p class="lead">Nói một lần, AI nhớ cho mọi lần sau.</p>
+  <div class="grid g2">
+    <ol class="num prof">
+      <li data-f="1">Tôi là ai</li><li data-f="1">Tôi phục vụ ai</li><li data-f="1">Giọng văn mong muốn</li><li data-f="1">Định dạng ưa thích</li><li data-f="1">Điều cần tránh</li>
+    </ol>
+    <div class="card gold" data-f="2"><h3>Của cô Lan</h3><p style="font-size:23px;line-height:1.45">GV mầm non lớp Chồi 2 · viết cho phụ huynh, nhiều người lớn tuổi · thân thiện, lễ phép · tin dưới 80 chữ, có lời cảm ơn · tránh từ tiếng Anh</p></div>
+  </div>
+  <div class="card bad" data-f="3" style="margin-top:14px;padding:12px 20px"><p>Không ghi số điện thoại, địa chỉ, tên học sinh vào hồ sơ.</p></div>
+  <div class="crumb"><b>Phần 2</b> · Hồ sơ cá nhân</div>
+  <aside class="notes">Dán vào phần “Thông tin đã lưu” hoặc “Ngữ cảnh cá nhân” trong cài đặt Gemini (tên mục có thể khác tùy phiên bản). Chỉ cách xem, sửa, xóa.</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Gem: trợ lý riêng cho việc lặp lại">
+  <h2><span style="color:var(--gem)">Gem</span>: trợ lý riêng cho một việc lặp lại</h2>
+  <p class="lead">Có sẵn hướng dẫn và văn bản mẫu. Lần sau chỉ cần nói phần bối cảnh.</p>
+  <div class="grid g4">
+    <div class="gemc" data-f="1"><b>Họp phụ huynh</b><span>Thư mời, tin nhắc, biên bản</span></div>
+    <div class="gemc" data-f="2"><b>Toán lớp 3</b><span>Phiếu bài tập 3 mức</span></div>
+    <div class="gemc" data-f="3"><b>Báo cáo tháng</b><span>Theo mẫu của UBND</span></div>
+    <div class="gemc" data-f="4"><b>Tuyên truyền ấp</b><span>Thông báo, tin đọc loa</span></div>
+  </div>
+  <div class="card" data-f="5" style="margin-top:22px"><p>Bác Sáu mở Gem, nói: <b>“Chủ nhật 7 giờ, dọn vệ sinh, mang chổi.”</b> → có ngay thông báo.</p></div>
+  <div class="crumb"><b>Phần 2</b> · Gem</div>
+  <aside class="notes">ChatGPT có tính năng tương tự là Dự án (Projects). Nếu ứng dụng chưa cho tạo Gem, mở gemini.google.com bằng trình duyệt điện thoại.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="Hồ sơ cá nhân và Gem khác nhau thế nào">
+  <h2>Hồ sơ cá nhân hay Gem?</h2>
+  <div class="grid g2" style="margin-top:18px">
+    <div class="card" data-f="1"><div class="ic">👤</div><h3>Hồ sơ cá nhân</h3><p>Áp dụng cho <b>mọi</b> cuộc trò chuyện</p><p style="color:#6B7A90;margin-top:8px">Tôi là ai, viết thế nào</p></div>
+    <div class="card" data-f="2" style="border-color:#CDBBFF"><div class="ic">💎</div><h3 style="color:var(--gem)">Gem</h3><p>Chỉ khi <b>mở đúng Gem đó</b></p><p style="color:#6B7A90;margin-top:8px">Một việc lặp lại, có mẫu</p></div>
+  </div>
+  <div class="crumb"><b>Phần 2</b> · So sánh</div>
+  <aside class="notes">Gợi ý: ai cũng nên có hồ sơ cá nhân; Gem dành cho việc lặp lại hằng tuần (bài Thử thách).</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Làm mẫu: lưu hồ sơ, tạo Gem">
+  <h2><span class="tag">LÀM MẪU</span>Lưu hồ sơ cá nhân và tạo Gem</h2>
+  <div class="grid g4" style="margin-top:14px">
+    <div class="shot" style="height:420px" data-f="1"><span class="ph">📱</span><b>Android</b>Cài đặt → Thông tin đã lưu</div>
+    <div class="shot" style="height:420px" data-f="1"><span class="ph">📱</span><b>iPhone</b>Cài đặt → Thông tin đã lưu</div>
+    <div class="shot" style="height:420px" data-f="2"><span class="ph">💎</span><b>Gem</b>Mục Gem → Gem mới</div>
+    <div class="shot" style="height:420px" data-f="2"><span class="ph">🌐</span><b>Trình duyệt</b>gemini.google.com (khi app chưa có)</div>
+  </div>
+  <div class="crumb"><b>Phần 2</b> · Làm mẫu</div>
+  <aside class="notes">Thay các ô đứt nét bằng ảnh chụp màn hình thật (Hình 2.1, 2.2 trong tài liệu tập huấn). Thử trước: app có cho tạo Gem không, tên mục cài đặt hiện tại là gì.</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide task" data-title="Thực hành 2: hồ sơ, câu lệnh mẫu, Gem" data-stage="p2-th2">
+  <div class="tk-head"><span class="lbl">THỰC HÀNH 2 · 20 PHÚT</span><h2>Hồ sơ cá nhân, câu lệnh mẫu, Gem</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Viết <b>hồ sơ 5 dòng</b>, dán vào cài đặt <i>(8')</i></li>
+      <li>Hỏi lại 1 câu cũ, <b>so sánh trước/sau</b></li>
+      <li>Lưu câu lệnh mẫu <b>hoặc</b> tạo Gem <i>(10')</i></li>
+      <li>2 người đọc câu lệnh trước lớp <i>(2')</i></li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Lưu câu lệnh tốt nhất vào Zalo “Cloud của tôi”</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Tạo 1 Gem + 1 văn bản mẫu, chạy thử</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Ảnh hồ sơ và câu lệnh mẫu / Gem</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 2</b> · Thực hành 2</div>
+  <aside class="notes">Mẫu hồ sơ 5 dòng phát qua Zalo. Kiểm tra hồ sơ và Gem không chứa thông tin cá nhân. Cuối chặng: 2 câu hỏi nhanh.</aside>
+</section>
+
+<!-- 13 -->
+<section class="slide quiz small" data-title="Hỏi nhanh 3" data-q="q03" data-part="Phần 2" data-label="Câu 3" data-ans="C" data-time="45">
+  <div class="q-text">Câu lệnh nào đủ 4 bước?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>Viết thư mời họp phụ huynh.</span></div>
+    <div class="q-opt" data-k="B"><span>Tôi là GV lớp 3A. Hãy viết thư mời họp phụ huynh.</span></div>
+    <div class="q-opt" data-k="C"><span>Tôi là GV lớp 3A. Hãy viết thư mời họp phụ huynh. Chuyện là: 17 giờ thứ Sáu, tại lớp, bàn kết quả học kỳ. Viết ra 60 chữ, gửi Zalo.</span></div>
+  </div></div>
+  <div class="q-why">C có đủ <b>Vai – Việc – Bối cảnh – Yêu cầu đầu ra</b>.</div>
+  <aside class="notes">Đáp án C. A chỉ có việc; B thiếu bối cảnh và yêu cầu đầu ra.</aside>
+</section>
+
+<!-- 14 -->
+<section class="slide quiz" data-title="Hỏi nhanh 4" data-q="q04" data-part="Phần 2" data-label="Câu 4" data-ans="B" data-time="45">
+  <div class="q-text">Kết quả quá dài và quá trang trọng. Nên làm gì?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>Hỏi lại từ đầu</span></div>
+    <div class="q-opt" data-k="B"><span>Hỏi tiếp: “ngắn lại, thân mật hơn, viết để gửi Zalo”</span></div>
+    <div class="q-opt" data-k="C"><span>Đổi sang ứng dụng khác</span></div>
+  </div></div>
+  <div class="q-why">AI sửa trên bản trước, <b>nhanh hơn hỏi lại từ đầu</b>.</div>
+  <aside class="notes">Đáp án B.</aside>
+</section>
+
+<!-- 15 -->
+<section class="slide dark" data-title="Giải lao lần 1" data-stage="gl1" style="display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+  <div class="kicker" style="font-size:24px;letter-spacing:3px;color:var(--gold);font-weight:800">GIẢI LAO</div>
+  <div class="bigtimer" style="background:transparent;margin:10px 0"></div>
+  <ul class="bul" style="text-align:left;margin-top:10px">
+    <li>Cắm sạc điện thoại</li>
+    <li>Ai chưa mở được <b>NotebookLM</b>: gặp trợ giảng</li>
+  </ul>
+  <aside class="notes">Đồng hồ giải lao tự chạy 15 phút. Trợ giảng kiểm tra mọi người đã đăng nhập NotebookLM để Phần 3 không bị chậm.</aside>
+</section>
+
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>

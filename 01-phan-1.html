@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phần 1. AI là gì? Dùng đúng và an toàn – Tập huấn Ứng dụng AI cơ bản</title>
+<link rel="stylesheet" href="assets/deck.css">
+<style>
+.xls{position:absolute;left:330px;top:120px;width:560px;background:#fff;border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.2);overflow:hidden;z-index:4;font-size:18px}
+.xls .bar{background:#1D6F42;color:#fff;font-weight:800;padding:8px 14px;font-size:17px}
+.xls table{border-collapse:collapse;width:100%}
+.xls th,.xls td{border:1px solid #D6DCE4;padding:6px 8px;text-align:left}
+.xls th{background:#EEF3EA}
+.xls .pii{transition:all .6s}
+.xls.clean .pii{background:#3C3C3C;color:#3C3C3C}
+.xls .sum{background:#FFF6D6;font-weight:800}
+.stampbox{position:absolute;z-index:8;font-size:58px;font-weight:900;padding:4px 22px;border:8px solid;border-radius:14px;background:rgba(255,255,255,.85)}
+</style>
+</head>
+<body data-prev="00-mo-dau.html" data-next="02-phan-2.html">
+<div id="stage">
+
+<!-- 1 -->
+<section class="slide dark cover" data-title="Phần 1 – Bìa" data-stage="p1-lt1">
+  <div class="blob" style="width:420px;height:420px;background:#1E6FE0;right:-60px;top:-80px"></div>
+  <div class="kicker">Phần 1 · 30 phút · 15 lý thuyết + 15 thực hành</div>
+  <div class="part-no">01</div>
+  <h1>AI là gì? <em>Dùng đúng và an toàn</em></h1>
+  <div class="sub">Trợ lý giỏi, nhưng người ký vẫn là mình</div>
+  <div data-char="hung" style="right:90px;bottom:60px"></div>
+  <aside class="notes">Đoạn lý thuyết 1: tối đa 7 phút, sau đó cho lớp làm ngay.</aside>
+</section>
+
+<!-- 2 -->
+<section class="slide" data-title="AI tạo sinh là gì">
+  <h2>AI tạo sinh là gì?</h2>
+  <p class="lead">AI <b>tạo ra nội dung mới</b>: viết, tóm tắt, trả lời, vẽ hình, đọc chữ trên ảnh.</p>
+  <div class="grid g3" style="margin-top:10px">
+    <div class="card" data-f="1"><div class="ic">📚</div><h3>Đọc rất nhiều</h3></div>
+    <div class="card" data-f="2"><div class="ic">⚡</div><h3>Viết rất nhanh</h3></div>
+    <div class="card bad" data-f="3"><div class="ic">🤔</div><h3>Đôi khi nhớ nhầm, <span class="no">vẫn nói rất tự tin</span></h3></div>
+  </div>
+  <p class="big" data-f="4" style="margin-top:28px">AI <span class="hl">đoán chữ viết tiếp</span>, không tra sổ sách.</p>
+  <div class="law">UNESCO (2023), Hướng dẫn về AI tạo sinh trong giáo dục</div>
+  <div class="crumb"><b>Phần 1</b> · Khái niệm</div>
+  <aside class="notes">Hình ảnh so sánh: một trợ lý đọc rất nhiều, viết rất nhanh, nhưng đôi khi nhớ nhầm mà vẫn nói rất tự tin. Chatbot là ứng dụng trò chuyện với AI, giống nhắn tin Zalo.</aside>
+</section>
+
+<!-- 3 -->
+<section class="slide" data-title="Ứng dụng dùng hôm nay">
+  <h2>Ba ứng dụng dùng hôm nay</h2>
+  <p class="lead">Cùng <b>một tài khoản Google</b>, bản miễn phí.</p>
+  <div class="grid g3">
+    <div class="card" data-f="1"><div class="ic">✦</div><h3>Gemini</h3><p>Hỏi đáp, soạn văn bản, đọc ảnh, giọng nói, tạo hình</p></div>
+    <div class="card" data-f="2"><div class="ic">📓</div><h3>NotebookLM</h3><p>Hỏi đáp trên <b>tài liệu của mình</b>, có trích dẫn</p></div>
+    <div class="card" data-f="3"><div class="ic">🔍</div><h3>Google Lens</h3><p>Chép chữ, dịch chữ trên ảnh</p></div>
+  </div>
+  <p data-f="4" style="font-size:26px;margin-top:22px;color:#4A5A70">Ai đã quen ChatGPT: làm bài tương đương trên ChatGPT.</p>
+  <div class="crumb"><b>Phần 1</b> · Ứng dụng</div>
+  <aside class="notes">Hỏi nhanh ai chưa cài đủ 3 ứng dụng; trợ giảng hỗ trợ ngay.</aside>
+</section>
+
+<!-- 4 -->
+<section class="slide" data-title="Bốn khái niệm cần biết">
+  <h2>Bốn khái niệm cần biết</h2>
+  <div class="grid g2" style="margin-top:16px">
+    <div class="card" data-f="1"><h3>💬 Câu lệnh</h3><p>Câu mình nói hoặc gõ để giao việc</p></div>
+    <div class="card" data-f="2"><h3>🔁 Hội thoại nhiều lượt</h3><p>Hỏi tiếp, AI nhớ đoạn trước</p></div>
+    <div class="card bad" data-f="3"><h3>🌀 Ảo giác</h3><p>AI <b>bịa</b> thông tin, nói rất tự tin</p></div>
+    <div class="card gold" data-f="4"><h3>🔒 Dữ liệu nhạy cảm</h3><p>Lộ ra có thể gây hại cho người khác</p></div>
+  </div>
+  <div class="law">NIST AI 600-1 (2024): “bịa đặt” là rủi ro hàng đầu của AI tạo sinh</div>
+  <div class="crumb"><b>Phần 1</b> · Khái niệm</div>
+  <aside class="notes">Ví dụ ảo giác: bịa số dân, bịa số hiệu văn bản, bịa tên sách. Ảo giác có thể xảy ra với bất kỳ câu hỏi nào.</aside>
+</section>
+
+<!-- 5 -->
+<section class="slide" data-title="AI làm tốt – chưa tốt">
+  <h2>AI làm tốt – chưa tốt</h2>
+  <div class="grid g2" style="margin-top:14px">
+    <div class="card good"><h3 class="ok">✔ Làm tốt</h3><ul class="bul">
+      <li data-f="1">Soạn nháp thông báo, tin nhắn</li>
+      <li data-f="2">Viết lại ngắn, dễ hiểu hơn</li>
+      <li data-f="3">Tóm tắt văn bản dài</li></ul></div>
+    <div class="card bad"><h3 class="no">✘ Chưa tốt</h3><ul class="bul">
+      <li data-f="4">Số liệu thật của địa phương</li>
+      <li data-f="5">Số hiệu văn bản pháp luật</li>
+      <li data-f="6">Chữ viết tay, ảnh mờ</li></ul></div>
+  </div>
+  <div class="crumb"><b>Phần 1</b> · Làm tốt – chưa tốt</div>
+  <aside class="notes">Thêm ví dụ nếu còn thời gian: AI làm tốt việc gợi ý trò chơi, đóng vai để tập trả lời; chưa tốt ở việc tính toán nhiều con số và hiểu hoàn cảnh riêng của từng gia đình.</aside>
+</section>
+
+<!-- 6 -->
+<section class="slide dark" data-title="Nguyên tắc vàng">
+  <div class="badge-legal" style="background:var(--gold);color:var(--dark)">NGUYÊN TẮC VÀNG</div>
+  <p class="quote" style="margin-top:40px">AI là trợ lý.<br>Người dùng <span style="color:var(--gold)">chịu trách nhiệm</span>.</p>
+  <p class="lead" data-f="1" style="margin-top:36px">Văn bản AI soạn, khi mình gửi đi, là văn bản của mình.</p>
+  <div class="law">Luật Trí tuệ nhân tạo số 134/2025/QH15 (hiệu lực 01/3/2026)</div>
+  <div class="crumb"><b>Phần 1</b> · Nguyên tắc</div>
+  <aside class="notes">Luật yêu cầu con người kiểm soát và chịu trách nhiệm khi sử dụng AI. Hết đoạn lý thuyết 1, chuyển sang thực hành.</aside>
+</section>
+
+<!-- 7 -->
+<section class="slide task" data-title="Thực hành 1: hỏi bằng chữ và giọng nói" data-stage="p1-th1">
+  <div class="tk-head"><span class="lbl">THỰC HÀNH 1 · 7 PHÚT</span><h2>Hỏi bằng chữ, hỏi bằng giọng nói</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Mở <b>Gemini</b>, chạm <b>Cuộc trò chuyện mới</b></li>
+      <li><b>Gõ</b> một câu hỏi về việc của mình</li>
+      <li>Chạm <b>🎤 micro</b>, <b>nói</b> lại câu hỏi đó</li>
+      <li>So sánh hai câu trả lời</li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Hỏi 1 câu bằng chữ, 1 câu bằng giọng</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Hỏi dân số xã mình; tự đánh giá đúng hay sai</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Ảnh chụp câu trả lời</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 1</b> · Thực hành 1</div>
+  <aside class="notes">Trợ giảng đi vòng hỗ trợ người lớn tuổi bật micro (lần đầu ứng dụng hỏi quyền micro, chọn Cho phép). Bài Thử thách dẫn thẳng sang hoạt cảnh tiếp theo.</aside>
+</section>
+
+<!-- 8 -->
+<section class="slide" data-title="Hoạt cảnh: AI nói rất tự tin" data-stage="p1-lt2" style="padding:0">
+  <div class="scene bg-school">
+    <div class="board" style="left:40px;top:110px;width:300px;height:150px">Quê hương em<br>Lớp 3A</div>
+    <div data-char="hung" id="hung" style="left:90px;top:250px"></div>
+    <div class="phone" style="left:380px;top:70px;transform:scale(.9);transform-origin:top left">
+      <div class="scr"><div class="notch"></div><div class="hd"><span class="lg"></span>Gemini</div>
+        <div class="msgs">
+          <div class="msg me" data-f="1" data-type>Xã của tôi có bao nhiêu dân?</div>
+          <div class="msg ai" data-f="2" data-type>Theo số liệu mới nhất, xã có 12.486 người, gồm 3.150 hộ gia đình.</div>
+        </div><div class="inp"><i>Hỏi Gemini</i><i>🎤</i></div></div>
+    </div>
+    <div class="stampbox stamp no" data-f="4" style="left:430px;top:300px;border-color:var(--red);color:var(--red)">SAI</div>
+    <div style="position:absolute;right:40px;top:110px;width:520px;z-index:6">
+      <div class="card" data-f="3" data-mood="hung:talk" style="margin-bottom:16px"><p><b>Lớp chọn:</b> Có tin con số này không? Kiểm ở đâu?</p></div>
+      <div class="card good" data-f="4" data-mood="hung:shock"><p>Thầy gọi <b>UBND xã</b>: con số sai; xã vừa sáp nhập, dân số đã khác.</p></div>
+      <div class="card gold" data-f="5" data-mood="hung:smile" style="margin-top:16px"><p>Số càng cụ thể <b>càng phải kiểm</b>.</p></div>
+    </div>
+    <div class="scene-title"><small>HOẠT CẢNH PHẦN 1</small>AI nói rất tự tin</div>
+  </div>
+  <aside class="notes">Con số trong khung điện thoại là ví dụ minh họa câu trả lời bịa của AI, không phải số liệu thật của xã nào. Hỏi lớp: “Ai đã từng tin ngay một con số AI đưa ra?”</aside>
+</section>
+
+<!-- 9 -->
+<section class="slide" data-title="Kiểm chứng 3 bước">
+  <h2>Kiểm chứng 3 bước trước khi dùng</h2>
+  <div class="grid g3" style="margin-top:22px">
+    <div class="card" data-f="1"><div class="ic">🏛️</div><h3>1. Đối chiếu nguồn chính thống</h3><p>Cơ quan có số liệu, văn bản gốc, sách giáo khoa</p></div>
+    <div class="card" data-f="2"><div class="ic">🧮</div><h3>2. Tính lại số quan trọng</h3><p>Máy tính trên điện thoại</p></div>
+    <div class="card" data-f="3"><div class="ic">👓</div><h3>3. Đọc kỹ toàn bộ</h3><p>Tên, ngày giờ, địa điểm, giọng văn</p></div>
+  </div>
+  <p class="lead" data-f="4" style="margin-top:26px">Hỏi lại AI “có chắc không?” <b class="no">không phải là kiểm chứng</b>.</p>
+  <div class="crumb"><b>Phần 1</b> · Kiểm chứng</div>
+  <aside class="notes">Mẹo: thêm vào câu lệnh “Nếu không chắc chắn thì nói rõ là không chắc.” AI vẫn có thể sai nhưng ít khẳng định bừa hơn.</aside>
+</section>
+
+<!-- 10 -->
+<section class="slide" data-title="5 thứ không đưa lên AI">
+  <h2>5 thứ <span class="no">không</span> đưa lên AI</h2>
+  <div class="grid g5" style="margin-top:22px">
+    <div class="card bad" data-f="1" style="text-align:center"><div class="ic">🪪</div><h3>Số CCCD</h3></div>
+    <div class="card bad" data-f="2" style="text-align:center"><div class="ic">📞</div><h3>Số điện thoại, địa chỉ</h3></div>
+    <div class="card bad" data-f="3" style="text-align:center"><div class="ic">📁</div><h3>Hồ sơ người dân</h3></div>
+    <div class="card bad" data-f="4" style="text-align:center"><div class="ic">🧒</div><h3>Hồ sơ trẻ, học sinh</h3></div>
+    <div class="card bad" data-f="5" style="text-align:center"><div class="ic">🔒</div><h3>Văn bản mật, nội bộ</h3></div>
+  </div>
+  <div class="card good" data-f="6" style="margin-top:26px"><p style="font-size:32px">Thay tên thật: <b>Ông A, Bà B, cháu C</b>. Chỉ đưa <b>số đã tổng hợp</b>.</p></div>
+  <div class="crumb"><b>Phần 1</b> · An toàn dữ liệu</div>
+  <aside class="notes">Những gì gõ, dán, chụp gửi chatbot đều được gửi lên máy chủ của nhà cung cấp; Google khuyên không nhập thông tin bí mật. Văn bản nội bộ chưa công bố: dự thảo, văn bản chưa ban hành.</aside>
+</section>
+
+<!-- 11 -->
+<section class="slide" data-title="Hoạt cảnh: Anh Tâm và danh sách hộ nghèo" style="padding:0">
+  <div class="scene bg-office">
+    <div class="flag" style="left:60px;top:70px">★</div>
+    <div data-char="tam" id="tam" style="left:60px;top:250px"></div>
+    <div class="xls" id="xls" data-f="1">
+      <div class="bar">DS_ho_ngheo_ap3.xlsx (dữ liệu giả lập)</div>
+      <table><tr><th>Họ tên</th><th>Số CCCD</th><th>Địa chỉ</th><th>Thu nhập</th></tr>
+        <tr><td class="pii">Nguyễn Văn A…</td><td class="pii">0790••••••12</td><td class="pii">Tổ 2, ấp 3</td><td>1,2 tr</td></tr>
+        <tr><td class="pii">Trần Thị B…</td><td class="pii">0790••••••47</td><td class="pii">Tổ 1, ấp 3</td><td>1,5 tr</td></tr>
+        <tr><td class="pii">Lê Văn C…</td><td class="pii">0790••••••83</td><td class="pii">Tổ 4, ấp 3</td><td>0,9 tr</td></tr>
+        <tr class="sum"><td colspan="4">Ấp 3: 12 hộ nghèo · năm trước 15 hộ</td></tr></table>
+    </div>
+    <div class="bubble think" data-f="1" style="left:230px;top:150px;max-width:220px;font-size:22px">Dán nguyên bảng cho nhanh?</div>
+    <div class="choices" style="position:absolute;left:330px;top:400px;width:560px;z-index:6;gap:10px" data-f="2">
+      <div class="choice" style="font-size:23px;padding:8px 14px"><span class="k">A</span><span>Dán nguyên danh sách<span class="res">Lộ CCCD, địa chỉ của 12 hộ: vi phạm pháp luật</span></span></div>
+      <div class="choice right" style="font-size:23px;padding:8px 14px"><span class="k">B</span><span>Bỏ tên, CCCD, địa chỉ; chỉ giữ số tổng hợp<span class="res">Đúng: AI vẫn viết được báo cáo</span></span></div>
+      <div class="choice" style="font-size:23px;padding:8px 14px"><span class="k">C</span><span>Không dùng AI<span class="res">An toàn nhưng bỏ lỡ công cụ hữu ích</span></span></div>
+    </div>
+    <i data-f="3" data-reveal=".choices" data-cls="#xls:clean" data-mood="tam:smile" style="display:none"></i>
+    <div class="card" data-f="3" style="position:absolute;right:30px;top:120px;width:330px;z-index:6;padding:16px"><p style="font-size:24px"><b>Quy tắc:</b> chỉ đưa <b>số đã tổng hợp</b> lên AI.</p><p style="font-size:17px;color:#6B7A90;margin-top:8px">Luật 91/2025/QH15 về bảo vệ dữ liệu cá nhân</p></div>
+    <div class="scene-title"><small>HOẠT CẢNH PHẦN 1</small>Anh Tâm và danh sách hộ nghèo</div>
+  </div>
+  <aside class="notes">Bước 2: cho lớp chọn A/B/C (giơ tay hoặc thả cảm xúc trên Zalo), rồi bấm tiếp để lật đáp án. Cột họ tên, CCCD, địa chỉ tự bị che: đó chính là bước làm sạch trước khi gửi AI.</aside>
+</section>
+
+<!-- 12 -->
+<section class="slide" data-title="Đây là yêu cầu của pháp luật">
+  <div class="badge-legal">⚖ ĐÂY LÀ YÊU CẦU CỦA PHÁP LUẬT</div>
+  <h2>Quy tắc hành động</h2>
+  <ul class="bul" style="margin-top:10px">
+    <li data-f="1">Không đưa dữ liệu cá nhân lên AI; <b>thay tên giả</b></li>
+    <li data-f="2">Xử lý dữ liệu trái phép: <b>phạt đến 70 triệu đồng</b></li>
+    <li data-f="3">Tài liệu mật: <b>tuyệt đối không</b> đưa lên AI</li>
+    <li data-f="4">Con người <b>kiểm soát và chịu trách nhiệm</b> khi dùng AI</li>
+  </ul>
+  <div class="law">Luật 91/2025/QH15 (hiệu lực 01/01/2026); NĐ 356/2025/NĐ-CP · NĐ 330/2026/NĐ-CP · Luật Bảo vệ bí mật nhà nước 117/2025/QH15 · Luật Trí tuệ nhân tạo 134/2025/QH15</div>
+  <div class="crumb"><b>Phần 1</b> · Pháp luật</div>
+  <aside class="notes">Không giảng luật, chỉ nêu quy tắc hành động. Chi tiết từng văn bản ở Chương 7 tài liệu tập huấn. Lưu ý: Luật Bảo vệ bí mật nhà nước 29/2018/QH14 đã được thay thế bởi Luật 117/2025/QH15 (hiệu lực 01/3/2026).</aside>
+</section>
+
+<!-- 13 -->
+<section class="slide" data-title="Làm mẫu: chụp văn bản giấy">
+  <h2><span class="tag">LÀM MẪU</span>Chụp văn bản giấy trong Gemini</h2>
+  <div class="grid" style="grid-template-columns:1fr 1fr 1.1fr;margin-top:12px;align-items:start">
+    <div class="shot" style="height:440px" data-f="1"><span class="ph">📱</span><b>Ảnh chụp màn hình Android</b>Dấu cộng (+) → Máy ảnh</div>
+    <div class="shot" style="height:440px" data-f="1"><span class="ph">📱</span><b>Ảnh chụp màn hình iPhone</b>Dấu cộng (+) → Máy ảnh</div>
+    <div><ol class="num">
+      <li data-f="2">Đặt giấy phẳng, đủ sáng</li>
+      <li data-f="3">Chụp thẳng, cả trang</li>
+      <li data-f="4">Gõ yêu cầu, gửi</li>
+      <li data-f="5"><b>Dò lại</b> với bản giấy</li></ol></div>
+  </div>
+  <div class="crumb"><b>Phần 1</b> · Làm mẫu</div>
+  <aside class="notes">Làm thật trên điện thoại, chiếu lên màn hình. Câu lệnh: “Chép lại văn bản này thành chữ, tóm tắt 5 ý chính, liệt kê việc cần làm và hạn chót.” Trong lúc làm mẫu, đồng hồ vẫn tính là LÝ THUYẾT.</aside>
+</section>
+
+<!-- 14 -->
+<section class="slide task" data-title="Thực hành 2: chụp văn bản giấy" data-stage="p1-th2">
+  <div class="tk-head"><span class="lbl">THỰC HÀNH 2 · 8 PHÚT</span><h2>Chụp văn bản giấy, nhờ AI đọc</h2></div>
+  <div class="tk-body">
+    <div class="tk-steps"><ol class="num">
+      <li>Chụp <b>văn bản mẫu</b> trong Gemini</li>
+      <li>Yêu cầu: chép thành chữ, <b>tóm tắt 5 ý</b>, việc cần làm, hạn chót</li>
+      <li><b>Đối chiếu</b> với bản giấy, đánh dấu chỗ sai</li>
+      <li>Sao chép kết quả</li>
+    </ol></div>
+    <div class="tk-side">
+      <div class="lv basic"><b>CƠ BẢN</b>Tóm tắt 5 ý, đã đối chiếu</div>
+      <div class="lv chal"><b>THỬ THÁCH</b>Hỏi tiếp: “Viết thành tin nhắn 50 chữ”</div>
+      <div class="lv send"><b>GỬI NHÓM ZALO</b>Kết quả + “đã kiểm: …”</div>
+      <div class="bigtimer"></div>
+    </div>
+  </div>
+  <div class="crumb"><b>Phần 1</b> · Thực hành 2</div>
+  <aside class="notes">Văn bản mẫu in giấy đã xóa thông tin cá nhân. Nhắc ghi rõ đã kiểm cái gì (ngày, hạn chót, tên cơ quan). Cuối chặng: 2 câu hỏi nhanh (đã tính trong thời gian thực hành).</aside>
+</section>
+
+<!-- 15 -->
+<section class="slide quiz" data-title="Hỏi nhanh 1" data-q="q01" data-part="Phần 1" data-label="Câu 1" data-ans="B" data-time="45">
+  <div class="q-text">Có được dán danh sách phụ huynh kèm số điện thoại vào AI để soạn tin nhắn không?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>Được, nếu dùng tài khoản riêng</span></div>
+    <div class="q-opt" data-k="B"><span>Không; thay bằng tên giả, bỏ số điện thoại</span></div>
+    <div class="q-opt" data-k="C"><span>Được, nếu xóa lịch sử sau đó</span></div>
+  </div></div>
+  <div class="q-why">Số điện thoại kèm tên là dữ liệu cá nhân. Nhờ AI soạn <b>một mẫu chung</b>, tự gửi từng người.</div>
+  <aside class="notes">Đáp án B. Xóa lịch sử không bảo đảm dữ liệu biến mất khỏi hệ thống nhà cung cấp.</aside>
+</section>
+
+<!-- 16 -->
+<section class="slide quiz" data-title="Hỏi nhanh 2" data-q="q02" data-part="Phần 1" data-label="Câu 2" data-ans="B" data-time="45">
+  <div class="q-text">AI trả lời rất tự tin, có số liệu cụ thể. Điều đó nghĩa là gì?</div>
+  <div class="q-body"><div class="q-opts">
+    <div class="q-opt" data-k="A"><span>Chắc chắn đúng</span></div>
+    <div class="q-opt" data-k="B"><span>Vẫn phải kiểm với nguồn chính thống</span></div>
+    <div class="q-opt" data-k="C"><span>Chỉ sai khi trả lời ngắn</span></div>
+  </div></div>
+  <div class="q-why">Con số cụ thể vẫn có thể bịa. <b>Càng cụ thể càng phải kiểm.</b></div>
+  <aside class="notes">Đáp án B. Nếu dưới 2/3 lớp đúng, quay lại slide Kiểm chứng 3 bước, giải thích 2 phút.</aside>
+</section>
+
+</div>
+<script src="assets/config.js"></script>
+<script src="assets/deck.js"></script>
+</body>
+</html>
