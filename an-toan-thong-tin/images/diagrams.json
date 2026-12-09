@@ -1,0 +1,376 @@
+{
+  "bai-01-tu-ho-so.png": {
+    "type": "hub",
+    "center": "\"Tủ hồ sơ\" của cán bộ",
+    "nodes": [
+      [
+        "Hộ tịch",
+        "khai sinh, kết hôn, khai tử"
+      ],
+      [
+        "Hộ nghèo, cận nghèo",
+        "kèm CCCD, hoàn cảnh"
+      ],
+      [
+        "Người có công",
+        "bảo trợ xã hội"
+      ],
+      [
+        "Đất đai, xây dựng",
+        "thửa đất, giấy phép"
+      ],
+      [
+        "Tạm trú, lưu trú",
+        "người thuê trọ"
+      ],
+      [
+        "Số điện thoại",
+        "nhóm Zalo khu phố"
+      ]
+    ]
+  },
+  "bai-01-kin-dung-san.png": {
+    "type": "columns",
+    "columns": [
+      {
+        "title": "KÍN (Bí mật)",
+        "items": [
+          "Chỉ người có trách nhiệm được xem",
+          "Tủ hồ sơ có khóa",
+          "Lộ: danh sách lên nhóm Zalo"
+        ]
+      },
+      {
+        "title": "ĐÚNG (Toàn vẹn)",
+        "items": [
+          "Không bị sửa sai, sửa lén",
+          "Sổ sách không tẩy xóa",
+          "Mất: đổi tên người nhận trợ cấp"
+        ]
+      },
+      {
+        "title": "SẴN (Sẵn sàng)",
+        "items": [
+          "Lúc cần là mở được",
+          "Tra cứu ngay khi dân đến",
+          "Mất: mã độc khóa hết file"
+        ]
+      }
+    ]
+  },
+  "bai-01-du-lieu.png": {
+    "type": "columns",
+    "columns": [
+      {
+        "title": "Dữ liệu cá nhân",
+        "items": [
+          "Giúp nhận ra một người cụ thể",
+          "Họ tên, ảnh CCCD",
+          "Số điện thoại, địa chỉ"
+        ]
+      },
+      {
+        "title": "Dữ liệu nhạy cảm",
+        "items": [
+          "Lộ ra thì ảnh hưởng nặng",
+          "Bệnh tật, tiền án",
+          "Tôn giáo, hoàn cảnh nghèo"
+        ]
+      }
+    ]
+  },
+  "bai-01-moc-luat.png": {
+    "type": "timeline",
+    "events": [
+      [
+        "01/01/2026",
+        "Luật Bảo vệ DLCN"
+      ],
+      [
+        "01/7/2026",
+        "Luật An ninh mạng"
+      ],
+      [
+        "19/8/2026",
+        "Nghị định 330 xử phạt"
+      ]
+    ]
+  },
+  "bai-02-ba-nhom-rui-ro.png": {
+    "type": "tree",
+    "root": "Rủi ro hằng ngày",
+    "children": [
+      {
+        "name": "A. Bị lừa",
+        "children": [
+          "Giả danh lãnh đạo",
+          "Đường link giả",
+          "Gọi điện giả danh"
+        ]
+      },
+      {
+        "name": "B. Tự làm lộ",
+        "children": [
+          "CCCD trong Zalo",
+          "Gửi nhầm nhóm",
+          "Mật khẩu, USB lạ"
+        ]
+      },
+      {
+        "name": "C. Sự cố",
+        "children": [
+          "Mã độc tống tiền",
+          "Wifi công cộng"
+        ]
+      }
+    ]
+  },
+  "bai-02-kich-ban-gia-danh.png": {
+    "type": "flow",
+    "direction": "h",
+    "steps": [
+      [
+        "Giả danh",
+        "ảnh, tên, giọng"
+      ],
+      [
+        "Hối thúc",
+        "\"báo cáo gấp\""
+      ],
+      [
+        "Đòi tiền, dữ liệu",
+        "danh sách, OTP"
+      ],
+      [
+        "Chặn kiểm tra",
+        "\"anh đang họp\""
+      ],
+      [
+        "Thiệt hại",
+        "lộ dữ liệu, mất tiền"
+      ]
+    ]
+  },
+  "bai-02-dau-hieu.png": {
+    "type": "hub",
+    "center": "Dấu hiệu cái bẫy",
+    "nodes": [
+      [
+        "Gấp gáp",
+        "ngay bây giờ, sắp bị khóa"
+      ],
+      [
+        "Đòi tiền / dữ liệu",
+        "chuyển khoản, OTP, danh sách"
+      ],
+      [
+        "Kênh lạ",
+        "Zalo cá nhân, tên miền lạ"
+      ],
+      [
+        "Dặn giữ kín",
+        "đừng gọi, đừng báo ai"
+      ]
+    ]
+  },
+  "bai-02-ma-doc.png": {
+    "type": "flow",
+    "direction": "h",
+    "steps": [
+      [
+        "File, link, USB lạ",
+        "đường vào"
+      ],
+      [
+        "Mã độc chạy",
+        "âm thầm"
+      ],
+      [
+        "Khóa hết file",
+        "đòi tiền chuộc"
+      ],
+      [
+        "Không sao lưu",
+        "mất trắng"
+      ]
+    ]
+  },
+  "bai-03-5-khong-3-luon.png": {
+    "type": "columns",
+    "columns": [
+      {
+        "title": "5 KHÔNG",
+        "items": [
+          "Gửi CCCD, danh sách qua Zalo cá nhân",
+          "Bấm link lạ, cài app từ tin nhắn",
+          "Chuyển tiền chỉ vì tin nhắn, cuộc gọi",
+          "Dùng chung, đưa mật khẩu",
+          "Đăng ảnh nơi làm việc có giấy tờ"
+        ]
+      },
+      {
+        "title": "3 LUÔN",
+        "items": [
+          "Gọi lại số máy quen để xác minh",
+          "Khóa máy khi rời bàn (Windows + L)",
+          "Sao lưu dữ liệu quan trọng"
+        ]
+      }
+    ]
+  },
+  "bai-03-xac-minh.png": {
+    "type": "flow",
+    "direction": "h",
+    "steps": [
+      [
+        "Yêu cầu gấp",
+        "tin nhắn, cuộc gọi"
+      ],
+      [
+        "Tạm dừng",
+        "chưa gửi, chưa chuyển"
+      ],
+      [
+        "Gọi số máy quen",
+        "tự tra trong danh bạ"
+      ],
+      [
+        "Đúng người",
+        "mới làm, đúng kênh"
+      ]
+    ],
+    "branch": {
+      "from": [
+        2
+      ],
+      "to": "Báo lãnh đạo",
+      "label": "Không phải người thật"
+    }
+  },
+  "bai-03-dung-ngat-bao.png": {
+    "type": "flow",
+    "direction": "h",
+    "steps": [
+      [
+        "DỪNG",
+        "không bấm, không gửi"
+      ],
+      [
+        "NGẮT",
+        "rút mạng, đổi mật khẩu"
+      ],
+      [
+        "BÁO",
+        "lãnh đạo, CNTT, công an"
+      ]
+    ]
+  },
+  "bai-03-ba-thong-diep.png": {
+    "type": "columns",
+    "columns": [
+      {
+        "title": "KÍN – ĐÚNG – SẴN",
+        "items": [
+          "Biết thông tin nào cần giữ"
+        ]
+      },
+      {
+        "title": "5 KHÔNG – 3 LUÔN",
+        "items": [
+          "Nhận ra và tránh bẫy"
+        ]
+      },
+      {
+        "title": "DỪNG – NGẮT – BÁO",
+        "items": [
+          "Biết làm gì khi gặp sự cố"
+        ]
+      }
+    ]
+  },
+  "gt-05-quy-trinh-nhan-dien.png": {
+    "type": "flow",
+    "direction": "h",
+    "steps": [
+      [
+        "1. Dừng lại",
+        "chưa trả lời, chưa bấm"
+      ],
+      [
+        "2. Quan sát",
+        "4 dấu hiệu, đòn tâm lý"
+      ],
+      [
+        "3. Đối chiếu",
+        "quy trình bình thường"
+      ],
+      [
+        "4. Xác minh",
+        "kênh độc lập"
+      ],
+      [
+        "5. Quyết định",
+        "làm, từ chối, báo cáo"
+      ]
+    ]
+  },
+  "gt-06-con-nguoi-quy-trinh-cong-nghe.png": {
+    "type": "columns",
+    "columns": [
+      {
+        "title": "Con người",
+        "items": [
+          "Tập huấn định kỳ",
+          "Thói quen xác minh",
+          "Văn hóa báo cáo sớm"
+        ]
+      },
+      {
+        "title": "Quy trình",
+        "items": [
+          "Kênh gửi chính thức",
+          "Phân quyền truy cập",
+          "Sổ theo dõi chia sẻ"
+        ]
+      },
+      {
+        "title": "Công nghệ",
+        "items": [
+          "Mật khẩu mạnh, 2 lớp",
+          "Cập nhật, chống mã độc",
+          "Sao lưu tách rời"
+        ]
+      }
+    ]
+  },
+  "gt-06-sao-luu-321.png": {
+    "type": "hub",
+    "center": "Quy tắc 3-2-1",
+    "nodes": [
+      [
+        "3 bản dữ liệu",
+        "1 bản gốc, 2 bản sao"
+      ],
+      [
+        "2 loại thiết bị",
+        "máy tính và ổ rời"
+      ],
+      [
+        "1 bản tách rời",
+        "ngoài mạng, cất tủ"
+      ]
+    ]
+  },
+  "gt-07-quy-trinh-ung-pho.png": {
+    "type": "cycle",
+    "center": "Sự cố",
+    "steps": [
+      "Chuẩn bị",
+      "Phát hiện, báo cáo",
+      "Ngăn chặn",
+      "Khắc phục",
+      "Thông báo",
+      "Rút kinh nghiệm"
+    ]
+  }
+}
