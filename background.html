@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phông nền Trình chiếu Hội trường – Toàn màn hình</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    background: #000;
+    user-select: none;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  .bg-display {
+    width: 100vw;
+    height: 100vh;
+    object-fit: fill;
+    display: block;
+    cursor: default;
+  }
+  .bg-display.cover-mode {
+    object-fit: cover;
+  }
+
+  /* Cụm điều khiển nổi ở góc trên bên phải - Mặc định ẩn hoàn toàn để không che hình */
+  .control-panel {
+    position: fixed;
+    top: 14px;
+    right: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(11, 27, 51, 0.85);
+    padding: 6px 10px;
+    border-radius: 24px;
+    border: 1px solid rgba(223, 178, 64, 0.5);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(8px);
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    transform: translateY(-6px);
+  }
+  body.show-ui .control-panel,
+  .control-panel:hover {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .ctrl-btn {
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #fff;
+    padding: 6px 12px;
+    border-radius: 16px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: all 0.2s ease;
+  }
+  .ctrl-btn:hover {
+    background: #DFB240;
+    color: #111;
+    border-color: #DFB240;
+  }
+  .btn-close {
+    background: #971F46;
+    border-color: #971F46;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  .btn-close:hover {
+    background: #C4275C;
+    border-color: #C4275C;
+    color: #fff;
+  }
+
+  /* Menu chuyển đổi nhanh khi cần đổi hình hoặc đổi mép */
+  .quick-menu {
+    position: fixed;
+    top: 56px;
+    right: 14px;
+    background: rgba(11, 27, 51, 0.95);
+    border: 1px solid rgba(223, 178, 64, 0.6);
+    border-radius: 14px;
+    padding: 10px 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    display: none;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 1001;
+    color: #fff;
+    font-size: 13px;
+    min-width: 220px;
+    backdrop-filter: blur(10px);
+  }
+  .quick-menu.open {
+    display: flex;
+  }
+  .quick-menu-title {
+    font-size: 12px;
+    font-weight: 800;
+    color: #DFB240;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+    padding-bottom: 6px;
+    margin-bottom: 2px;
+  }
+  .menu-item {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid transparent;
+    color: #E2EAF8;
+    padding: 6px 10px;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .menu-item:hover {
+    background: #274F9D;
+    border-color: #DFB240;
+    color: #fff;
+  }
+  .menu-item.active {
+    background: #274F9D;
+    color: #DFB240;
+    font-weight: 800;
+    border-color: #DFB240;
+  }
+
+  /* Thông báo gợi ý nhanh */
+  .hint-toast {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.85);
+    color: #fff;
+    border: 1px solid #DFB240;
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+    pointer-events: none;
+    z-index: 2000;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .hint-toast.show {
+    opacity: 1;
+  }
+</style>
+</head>
+<body>
+
+<img id="bgImg" class="bg-display" src="images/background-phu-lam.png" alt="Phông nền trình chiếu hội trường">
+
+<!-- Cụm điều khiển nổi - Mặc định ẩn, chỉ hiện mờ khi di chuột lên vùng trên màn hình -->
+<div class="control-panel" id="controlPanel">
+  <button class="ctrl-btn" id="btnToggleMenu" title="Menu tùy chọn đổi hình và mép hình">
+    <span>⚙️ Tùy chọn</span>
+  </button>
+  <button class="ctrl-btn" id="btnFullscreen" title="Bật/Tắt chế độ toàn màn hình">
+    <span id="fsIcon">⛶</span>
+    <span id="fsText">Toàn màn hình</span>
+  </button>
+  <button class="ctrl-btn btn-close" id="btnClose" title="Đóng (ESC)">
+    ✕
+  </button>
+</div>
+
+<!-- Menu tùy chọn khi người dùng bấm nút ⚙️ Tùy chọn hoặc phím M -->
+<div class="quick-menu" id="quickMenu">
+  <div class="quick-menu-title">Tùy chọn mép hình (Phím M)</div>
+  <button class="menu-item active" id="btnFitFill">📐 Vừa khít màn hình (Fill 100%)</button>
+  <button class="menu-item" id="btnFitCover">🖼️ Cắt mép giữ tỉ lệ (Cover)</button>
+
+  <div class="quick-menu-title" style="margin-top:6px">Chọn phông nền (Phím 1, 2, 3)</div>
+  <button class="menu-item" data-bg="chung">1. Phông nền chung</button>
+  <button class="menu-item" data-bg="ai">2. Chuyên đề AI cơ bản</button>
+  <button class="menu-item" data-bg="chuky">3. Chữ ký số &amp; ATTT</button>
+</div>
+
+<div class="hint-toast" id="toast"></div>
+
+<script>
+  (function () {
+    const BG_MAP = {
+      chung: {
+        file: "images/background-phu-lam.png",
+        title: "Phông nền tập huấn xã Phú Lâm"
+      },
+      ai: {
+        file: "images/background-phu-lam-AI-co-ban.png",
+        title: "Phông nền chuyên đề AI cơ bản"
+      },
+      chuky: {
+        file: "images/background-phu-lam-chu-ky-so.png",
+        title: "Phông nền chuyên đề Chữ ký số & An toàn thông tin"
+      }
+    };
+
+    const bgImg = document.getElementById("bgImg");
+    const controlPanel = document.getElementById("controlPanel");
+    const btnToggleMenu = document.getElementById("btnToggleMenu");
+    const quickMenu = document.getElementById("quickMenu");
+    const btnFitFill = document.getElementById("btnFitFill");
+    const btnFitCover = document.getElementById("btnFitCover");
+    const btnFullscreen = document.getElementById("btnFullscreen");
+    const fsIcon = document.getElementById("fsIcon");
+    const fsText = document.getElementById("fsText");
+    const btnClose = document.getElementById("btnClose");
+    const toast = document.getElementById("toast");
+    const bgButtons = document.querySelectorAll("[data-bg]");
+
+    const urlParams = new URLSearchParams(window.location.search);
+    let curKey = urlParams.get("bg") || "chung";
+    if (!BG_MAP[curKey]) curKey = "chung";
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 1800);
+    }
+
+    function setBackground(key) {
+      if (!BG_MAP[key]) return;
+      curKey = key;
+      bgImg.src = BG_MAP[key].file;
+      document.title = BG_MAP[key].title;
+      bgButtons.forEach(b => b.classList.toggle("active", b.dataset.bg === key));
+    }
+
+    setBackground(curKey);
+
+    btnToggleMenu.addEventListener("click", function (e) {
+      e.stopPropagation();
+      quickMenu.classList.toggle("open");
+    });
+
+    document.addEventListener("click", function (e) {
+      if (!e.target.closest("#quickMenu") && !e.target.closest("#btnToggleMenu")) {
+        quickMenu.classList.remove("open");
+      }
+    });
+
+    btnFitFill.addEventListener("click", function (e) {
+      e.stopPropagation();
+      bgImg.classList.remove("cover-mode");
+      btnFitFill.classList.add("active");
+      btnFitCover.classList.remove("active");
+      quickMenu.classList.remove("open");
+      showToast("Chế độ: Vừa khít 100% màn hình (Không viền đen)");
+    });
+
+    btnFitCover.addEventListener("click", function (e) {
+      e.stopPropagation();
+      bgImg.classList.add("cover-mode");
+      btnFitCover.classList.add("active");
+      btnFitFill.classList.remove("active");
+      quickMenu.classList.remove("open");
+      showToast("Chế độ: Cắt mép giữ tỉ lệ (Cover)");
+    });
+
+    function toggleFitMode() {
+      if (bgImg.classList.contains("cover-mode")) {
+        btnFitFill.click();
+      } else {
+        btnFitCover.click();
+      }
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    btnFullscreen.addEventListener("click", toggleFullScreen);
+
+    document.addEventListener("fullscreenchange", function () {
+      if (!document.fullscreenElement) {
+        fsText.textContent = "Toàn màn hình";
+        fsIcon.textContent = "⛶";
+      } else {
+        fsText.textContent = "Thu nhỏ";
+        fsIcon.textContent = "🗗";
+      }
+    });
+
+    btnClose.addEventListener("click", function () {
+      if (document.fullscreenElement) {
+        document.exitFullscreen().catch(() => {});
+      }
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        window.location.href = "index.html";
+      }
+    });
+
+    bgButtons.forEach(btn => {
+      btn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const key = this.dataset.bg;
+        setBackground(key);
+        const newUrl = window.location.pathname + "?bg=" + key;
+        window.history.replaceState(null, "", newUrl);
+        quickMenu.classList.remove("open");
+        showToast("Đã đổi: " + BG_MAP[key].title);
+      });
+    });
+
+    let hideTimer = null;
+    document.addEventListener("mousemove", function (e) {
+      if (e.clientY < 90 || quickMenu.classList.contains("open")) {
+        document.body.classList.add("show-ui");
+        clearTimeout(hideTimer);
+      } else {
+        clearTimeout(hideTimer);
+        hideTimer = setTimeout(() => {
+          if (!quickMenu.classList.contains("open")) {
+            document.body.classList.remove("show-ui");
+          }
+        }, 800);
+      }
+    });
+
+    document.addEventListener("dblclick", function (e) {
+      if (!e.target.closest("button") && !e.target.closest("#quickMenu")) {
+        toggleFullScreen();
+      }
+    });
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") {
+        if (quickMenu.classList.contains("open")) {
+          quickMenu.classList.remove("open");
+        } else if (!document.fullscreenElement) {
+          window.location.href = "index.html";
+        }
+      } else if (e.key === "f" || e.key === "F") {
+        toggleFullScreen();
+      } else if (e.key === "m" || e.key === "M") {
+        toggleFitMode();
+      } else if (e.key === "1") {
+        setBackground("chung");
+      } else if (e.key === "2") {
+        setBackground("ai");
+      } else if (e.key === "3") {
+        setBackground("chuky");
+      }
+    });
+  })();
+</script>
+</body>
+</html>
