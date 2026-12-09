@@ -1,3 +1,8 @@
+// Tự động kết nối cấu hình dùng chung của cổng tập huấn
+if (typeof window.PORTAL_CONFIG === 'undefined') {
+  document.write('<script src="../config.js"><\/script>');
+}
+
 /* Cấu hình chế độ trực tuyến (người học quét mã QR trả lời trên điện thoại).
    Để trống endpoint thì slide chạy ngoại tuyến như cũ: trợ giảng nhập số tay.
    Hướng dẫn: xem truc-tuyen/HUONG-DAN.md */

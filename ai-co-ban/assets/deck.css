@@ -1,9 +1,9 @@
 /* Slide bài giảng HTML – Ứng dụng AI cơ bản (tập huấn 5 giờ)
    Dùng chung cho 8 tệp bài giảng và trang mục lục. Chạy ngoại tuyến, không tải font hay thư viện ngoài. */
 :root{
-  --blue:#0B4DA2; --sky:#1E6FE0; --dark:#0B1B33; --gold:#FFC627; --maroon:#8C1D40;
+  --blue:#274F9D; --sky:#396CD8; --dark:#0F2756; --gold:#DFB240; --maroon:#971F46;
   --red:#D93025; --green:#188038; --amber:#E37400; --ink:#16212F; --muted:#4A5A70; --paper:#F7F4EE;
-  --zalo:#0068FF; --gem:#7B4DFF; --lt:#1E6FE0; --th:#188038; --gl:#6B7785;
+  --zalo:#0068FF; --gem:#7B4DFF; --lt:#396CD8; --th:#188038; --gl:#6B7785;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;background:#050B16;overflow:hidden;font-family:"Segoe UI","Roboto","Helvetica Neue",Arial,sans-serif;color:var(--ink)}
