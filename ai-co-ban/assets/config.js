@@ -12,7 +12,7 @@ window.AICB_CONFIG = {
 
   // Địa chỉ GitHub Pages của thư mục Slides, kết thúc bằng dấu /
   // ví dụ https://ten-tai-khoan.github.io/ten-repo/ung-dung-ai-co-ban/Slides/
-  pagesUrl: 'https://nguyenminhphuc.github.io/tap-huan-ai-can-ban/',
+  pagesUrl: 'https://nguyenminhphuc.github.io/tap-huan-ai-can-ban/ai-co-ban/',
 
   // ID của Google Sheet (đoạn giữa /d/ và /edit trong địa chỉ Sheet), dùng cho nút "Tải Excel" ở trang Mục lục
   sheetId: '1nm-O9tsvOLZEJmmoHKFpRRCmn6bDPosrvkL0jKFPtf4',

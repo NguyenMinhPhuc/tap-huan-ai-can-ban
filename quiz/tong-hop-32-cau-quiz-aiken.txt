@@ -1,0 +1,223 @@
+Tình huống nào sau đây cho thấy tính "Sẵn sàng" (SẴN) của thông tin bị vi phạm?
+A. Danh sách hộ nghèo bị đăng lên nhóm Zalo chung của khu phố
+B. Máy tính bị mã độc khóa hết file, dân đến làm khai sinh mà không tra cứu được
+C. File danh sách trợ cấp bị sửa lén tên người nhận
+D. Cán bộ khóa tủ hồ sơ trước khi ra về
+ANSWER: B
+
+Chị Lan gửi danh sách hộ nghèo kèm số CCCD cho một tài khoản Zalo giả danh Chủ tịch phường. Tính chất nào của thông tin bị vi phạm trực tiếp?
+A. Không tính chất nào, vì chị Lan chỉ gửi một bản sao
+B. Toàn vẹn (ĐÚNG), vì danh sách đã bị sửa sai nội dung
+C. Sẵn sàng (SẴN), vì phường không còn mở được danh sách
+D. Bí mật (KÍN), vì dữ liệu đã rơi vào tay người không có trách nhiệm
+ANSWER: D
+
+Một người sửa file Excel, đổi tên người nhận trợ cấp khiến tiền về nhầm người. Tính chất nào bị vi phạm?
+A. Bí mật (KÍN)
+B. Sẵn sàng (SẴN)
+C. Toàn vẹn (ĐÚNG)
+D. Không vi phạm tính chất nào
+ANSWER: C
+
+Thông tin nào sau đây là dữ liệu nhạy cảm?
+A. Lịch họp tổ dân phố tối thứ Bảy
+B. Thông báo cắt điện khu vực
+C. Thông báo lịch tiêm chủng chung
+D. Tình trạng bệnh tật của một người dân
+ANSWER: D
+
+Theo nội dung tập huấn, "dữ liệu cá nhân" là gì?
+A. Chỉ những giấy tờ có đóng dấu của cơ quan nhà nước
+B. Những thông tin người dân tự đăng lên mạng xã hội
+C. Chỉ thông tin về bệnh tật, tiền án và tôn giáo
+D. Bất cứ thông tin nào giúp nhận ra một người cụ thể, như họ tên, ảnh CCCD, số điện thoại, địa chỉ
+ANSWER: D
+
+Luật An ninh mạng 2025 có số hiệu và ngày hiệu lực nào?
+A. Số 91/2025/QH15, hiệu lực từ 01/01/2026
+B. Số 116/2025/QH15, hiệu lực từ 01/7/2026
+C. Số 330/2026/NĐ-CP, hiệu lực từ 19/8/2026
+D. Số 116/2025/QH15, hiệu lực từ 01/01/2025
+ANSWER: B
+
+Nghị định 330/2026/NĐ-CP quy định về nội dung gì?
+A. Tiêu chuẩn bình xét hộ nghèo, cận nghèo
+B. Thủ tục cấp căn cước công dân cho người dân
+C. Xử phạt vi phạm hành chính về an ninh mạng và bảo vệ dữ liệu cá nhân
+D. Quy chế hoạt động của nhóm Zalo khu phố
+ANSWER: C
+
+Ông Ba gửi ảnh CCCD cho cán bộ khu phố để làm hồ sơ. Cán bộ có được đăng ảnh này vào nhóm Zalo khu phố để nhờ mọi người kiểm tra giúp không?
+A. Được, vì ông Ba đã đồng ý gửi ảnh cho cán bộ
+B. Được, nếu nhóm Zalo chỉ có người trong khu phố
+C. Không, vì đây là dữ liệu cá nhân chỉ người có trách nhiệm mới được xem
+D. Được, nếu xóa ảnh sau khi kiểm tra xong
+ANSWER: C
+
+Hình ảnh "tủ hồ sơ có khóa" dùng để nhớ tính chất nào của an toàn thông tin?
+A. Bí mật (KÍN)
+B. Toàn vẹn (ĐÚNG)
+C. Sẵn sàng (SẴN)
+D. Minh bạch (CÔNG KHAI)
+ANSWER: A
+
+Vì sao làm lộ một file Excel danh sách của khu phố nghiêm trọng hơn nhiều so với làm lộ một tờ giấy của một hộ dân?
+A. Vì file Excel khó xóa hơn tờ giấy
+B. Vì file đó chứa dữ liệu của hàng trăm gia đình cùng lúc và có thể bị sao chép, lan truyền rất nhanh
+C. Vì file Excel luôn có mật khẩu bảo vệ
+D. Vì tờ giấy không chứa dữ liệu cá nhân
+ANSWER: B
+
+Ngoài tủ hồ sơ ở trụ sở, dữ liệu của dân thường còn nằm ở đâu trong tay cán bộ?
+A. Trong điện thoại (ảnh chụp, tin nhắn Zalo), máy tính, USB và trên bàn làm việc
+B. Chỉ trên máy chủ của Ủy ban nhân dân tỉnh
+C. Không ở đâu khác, vì mọi hồ sơ đều được cất trong tủ
+D. Chỉ trong sổ sách viết tay
+ANSWER: A
+
+Anh/chị nhận qua Zalo một file tên "Cong-van-moi.apk" kèm lời nhắn "tải về đọc gấp". Nhận định nào đúng?
+A. Đây là công văn điện tử định dạng mới, cần tải ngay
+B. Có thể mở nếu người gửi có ảnh đại diện của lãnh đạo
+C. Đây là file cài ứng dụng Android; công văn thật không bao giờ là file .apk, không được mở
+D. Có thể mở nếu điện thoại đã cài phần mềm diệt virus
+ANSWER: C
+
+Nhận tin nhắn Zalo đáng ngờ từ tài khoản mang tên lãnh đạo, vì sao nhắn lại "Có phải anh không?" vào chính tài khoản đó không xác minh được gì?
+A. Vì người trả lời vẫn là kẻ gian, họ sẽ nhắn "Đúng anh đây"
+B. Vì Zalo không cho phép nhắn lại tài khoản lạ
+C. Vì lãnh đạo thật thường không đọc tin nhắn Zalo
+D. Vì tin nhắn trả lời luôn đến chậm
+ANSWER: A
+
+Một người gọi điện tự xưng công an tỉnh, đề nghị cán bộ khu phố đọc danh sách tạm trú trên địa bàn "để xác minh gấp". Cách xử lý nào đúng?
+A. Đọc ngay vì công an có thẩm quyền
+B. Gửi danh sách qua Zalo cho số điện thoại đó để nhanh hơn
+C. Không cung cấp qua điện thoại, đề nghị làm việc qua kênh chính thức và báo lãnh đạo
+D. Chỉ đọc họ tên, không đọc số CCCD
+ANSWER: C
+
+Vì sao mang USB ra tiệm photo in rồi cắm lại vào máy cơ quan là nguy hiểm?
+A. Vì máy cơ quan không đọc được USB đã cắm ở nơi khác
+B. Vì tiệm photo sẽ giữ lại USB
+C. Vì USB sẽ bị hỏng sau khi in
+D. Vì máy ở tiệm photo dùng chung cho nhiều người, USB dễ nhiễm mã độc rồi lây sang máy cơ quan
+ANSWER: D
+
+Mã độc tống tiền (Ransomware) gây ra điều gì?
+A. Làm máy tính chạy nhanh hơn để quảng cáo
+B. Tự động gửi thư rác cho danh bạ
+C. Chỉ làm đổi hình nền máy tính
+D. Mã hóa (khóa) toàn bộ file trên máy rồi đòi tiền chuộc
+ANSWER: D
+
+Biện pháp nào giúp bộ phận một cửa không bị mất trắng dữ liệu khi máy tính bị mã độc tống tiền?
+A. Trả tiền chuộc ngay khi có thông báo
+B. Có bản sao lưu dữ liệu ở nơi khác, tách khỏi máy tính đang dùng
+C. Đặt mật khẩu màn hình khóa dài hơn
+D. Tắt màn hình máy tính khi không dùng
+ANSWER: B
+
+Một cán bộ đăng ảnh check-in tại phòng làm việc lên Facebook công khai. Rủi ro lớn nhất là gì?
+A. Ảnh làm Facebook chạy chậm
+B. Ảnh làm tốn dung lượng điện thoại
+C. Ảnh có thể bị nhiều người bấm thích
+D. Ảnh có thể lộ văn bản, danh sách của dân ở phía sau, phóng to là đọc được
+ANSWER: D
+
+Đặc điểm nào sau đây KHÔNG phải là dấu hiệu thường gặp của tin nhắn lừa đảo?
+A. Gửi qua kênh công việc chính thức của phường, có văn bản kèm theo
+B. Dặn "anh đang họp, đừng gọi", "đừng báo ai"
+C. Đòi chuyển tiền, gửi mã OTP hoặc gửi danh sách
+D. Hối thúc phải làm ngay, "tài khoản sắp bị khóa"
+ANSWER: A
+
+Cán bộ lỡ gửi danh sách hộ nghèo vào nhóm Zalo của dân khu phố và đã bấm thu hồi tin nhắn. Như vậy đã đủ chưa?
+A. Chưa, vì người khác có thể đã lưu hoặc chuyển tiếp; cần đề nghị nhóm xóa và báo lãnh đạo ngay
+B. Đủ, nếu thu hồi trong vòng 1 giờ
+C. Đủ, vì thu hồi là tin nhắn biến mất hoàn toàn
+D. Chưa, cần rời khỏi nhóm Zalo để không ai hỏi nữa
+ANSWER: A
+
+Cả phòng dùng chung một tài khoản và mật khẩu dán ngay trên màn hình. Hậu quả nào dễ xảy ra nhất?
+A. Máy tính sẽ tự khóa sau 5 phút
+B. Ai vào phòng cũng đăng nhập được, và khi file bị sửa sai thì không biết ai đã sửa
+C. Mật khẩu sẽ tự đổi mỗi tuần
+D. Không có hậu quả gì vì chỉ người trong phòng nhìn thấy
+ANSWER: B
+
+Anh/chị nhận cuộc gọi có giọng nói giống hệt lãnh đạo, nhờ chuyển gấp một khoản tiền. Kết luận nào đúng?
+A. Giọng giống hệt nên chắc chắn là lãnh đạo, có thể chuyển
+B. Giọng nói có thể bị làm giả bằng AI (deepfake), vẫn phải xác minh qua kênh khác trước khi làm
+C. Chỉ cần hỏi lại tên lãnh đạo là đủ xác minh
+D. Chuyển một nửa trước, phần còn lại chờ xác minh sau
+ANSWER: B
+
+Anh Tư là trưởng khu phố, cần gửi danh sách hộ nghèo (có số CCCD) cho phường. Cách nào đúng?
+A. Gửi vào nhóm Zalo khu phố cho tiện mọi người cùng xem
+B. Gửi qua Zalo cho bất kỳ ai ở phường
+C. Đăng lên Facebook cá nhân để công khai minh bạch
+D. Gửi qua kênh công việc chính thức của phường hoặc nộp trực tiếp cho cán bộ phụ trách
+ANSWER: D
+
+"Toàn vẹn" (ĐÚNG) trong an toàn thông tin nghĩa là gì?
+A. Thông tin luôn được giữ bí mật tuyệt đối
+B. Thông tin không bị sửa sai hoặc sửa lén
+C. Thông tin lúc nào cũng mở ra dùng được
+D. Thông tin được in ra giấy đầy đủ
+ANSWER: B
+
+Chị Hoa nhận tin nhắn Zalo từ tài khoản có ảnh và tên giống hệt Chủ tịch phường, nhờ chuyển gấp 5 triệu đồng "ứng trước, chiều anh gửi lại". Chị nên làm gì?
+A. Gọi điện trực tiếp vào số máy quen của lãnh đạo để xác minh
+B. Nhắn lại hỏi "Có phải anh không?" rồi chuyển
+C. Chuyển ngay vì là lãnh đạo nhờ
+D. Chuyển một nửa trước cho chắc
+ANSWER: A
+
+Mật khẩu nào an toàn nhất?
+A. TamHiep@KhuPho5-2026!
+B. Ngày sinh của mình, ví dụ 15081985
+C. 123456
+D. matkhau
+ANSWER: A
+
+Khi rời bàn đi họp, cách nhanh nhất để khóa máy tính Windows là gì?
+A. Tắt màn hình
+B. Để nguyên, đi một lát rồi về
+C. Úp bàn phím xuống
+D. Nhấn phím Windows + L
+ANSWER: D
+
+Nhận được tin nhắn "Tài khoản VNeID của bạn sắp bị khóa, bấm vào link vneid-capnhat.com để cập nhật". Đây là gì?
+A. Thông báo chính thức, cần làm ngay
+B. Tin quảng cáo vô hại
+C. Thông báo của công an phường
+D. Tin nhắn lừa đảo, không bấm vào link
+ANSWER: D
+
+Thông tin nào sau đây được phép đăng vào nhóm Zalo chung của khu phố?
+A. Ảnh CCCD của người dân đến làm hồ sơ
+B. Danh sách người đang điều trị bệnh
+C. Thông báo lịch họp tổ dân phố
+D. Danh sách hộ nghèo kèm số điện thoại
+ANSWER: C
+
+Lỡ bấm vào link lạ và máy tính có dấu hiệu bất thường, việc làm đúng theo thứ tự là gì?
+A. Báo – Dừng – Ngắt
+B. Dừng – Ngắt – Báo
+C. Tắt máy rồi giấu luôn, không báo ai
+D. Tiếp tục làm việc bình thường
+ANSWER: B
+
+Vì sao không nên dùng wifi miễn phí ở quán cà phê để làm việc với hồ sơ của cơ quan?
+A. Vì kẻ gian có thể theo dõi, đánh cắp thông tin truyền qua mạng
+B. Vì wifi quán thường chậm
+C. Vì tốn pin điện thoại
+D. Vì quán không cho phép
+ANSWER: A
+
+Luật Bảo vệ dữ liệu cá nhân 2025 có hiệu lực từ ngày nào?
+A. 01/01/2025
+B. 01/7/2025
+C. 01/01/2026
+D. 01/01/2027
+ANSWER: C
